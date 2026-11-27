@@ -213,7 +213,18 @@ body:has(.workspace-panel[open]) { overflow: hidden; }
 .billing-plan-card-notice { display: flex; flex-direction: column; }
 .billing-plan-card-notice > div { flex: 1; }
 .billing-plan-card-cta { align-self: end; }
-body:has(.billing-plan-dialog[open]), body:has(.workspace-switcher-dialog[open]) { overflow: hidden; }
+body:has(.billing-plan-dialog[open]), body:has(.workspace-switcher-dialog[open]), body:has(.billing-confirm-dialog[open]) { overflow: hidden; }
+.billing-confirm-dialog { width: min(500px, calc(100vw - 32px)); }
+.billing-confirm-summary { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+.billing-confirm-summary-eyebrow { color: var(--muted-foreground); font: 600 11px/1.4 var(--font-geist-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
+.billing-confirm-summary-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; }
+.billing-confirm-summary-price { font-size: 14px; font-weight: 500; color: var(--foreground); }
+.billing-confirm-policy { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--muted); color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }
+.billing-confirm-policy p { margin: 0; color: var(--foreground); font-weight: 500; }
+.billing-confirm-policy ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; list-style: disc; }
+.billing-confirm-policy a, .billing-confirm-checkbox a { color: var(--foreground); font-weight: 600; text-decoration: underline; text-decoration-color: var(--primary-text); text-underline-offset: 3px; }
+.billing-confirm-checkbox { display: flex; align-items: flex-start; gap: 10px; color: var(--foreground); font-size: 14px; line-height: 1.45; cursor: pointer; }
+.billing-confirm-checkbox input[type="checkbox"] { margin: 2px 0 0 !important; }
 
 /* Retain layout compaction rules for dashboard route controls. */
 .morrow-dashboard :is([class~="rounded-3xl"], [class~="rounded-2xl"], [class~="rounded-xl"], [class~="rounded-lg"]) { border-radius: 8px; }

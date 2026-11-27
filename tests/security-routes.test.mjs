@@ -22,6 +22,7 @@ const REVIEWED_ROUTES = [
   "api/account/route.ts",
   "api/auth/[...all]/route.ts",
   "api/changes/[changeId]/screenshot/[side]/route.ts",
+  "api/cookie-consent/route.ts",
   "api/snapshots/[snapshotId]/screenshot/route.ts",
   "api/telegram/link/route.ts",
   "api/webhooks/polar/route.ts",

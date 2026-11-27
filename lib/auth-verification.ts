@@ -2,6 +2,7 @@ import type { BetterAuthOptions } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { emailOTP, twoFactor } from "better-auth/plugins";
 import { requireAuthEmailConfiguration, sendAuthCode, type AuthEmailEnv } from "./auth-email.ts";
+import { TERMS_ACCEPTED_HEADER, TERMS_REQUIRED_MESSAGE } from "./legal-consent.ts";
 
 export function createEmailVerificationOptions(
   env: AuthEmailEnv,
@@ -133,6 +134,16 @@ export function createEmailVerificationOptions(
     advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] } },
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path === "/sign-up/email") {
+          const accepted =
+            (ctx.headers ?? ctx.request?.headers)?.get(TERMS_ACCEPTED_HEADER) === "true";
+          if (!accepted) {
+            throw new APIError("BAD_REQUEST", {
+              code: "TERMS_NOT_ACCEPTED",
+              message: TERMS_REQUIRED_MESSAGE,
+            });
+          }
+        }
         if (ctx.path === "/sign-up/email" && typeof ctx.body?.email === "string") {
           const normalizedEmail = ctx.body.email.trim().toLowerCase();
           if (normalizedEmail) {

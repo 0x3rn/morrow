@@ -1,0 +1,84 @@
+.banner {
+  position: fixed;
+  z-index: 90;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  max-width: 440px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-pop, 0 8px 30px rgb(0 0 0 / 0.25));
+}
+
+.banner h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.banner p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.banner a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.reject,
+.accept {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reject {
+  border: 1px solid var(--button-border);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.accept {
+  border: 1px solid var(--primary-border);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.reject:hover {
+  background: var(--muted);
+}
+
+.accept:hover {
+  background: var(--primary-hover);
+}
+
+.banner button:focus-visible,
+.banner a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Keep clear of the dashboard's fixed bottom navigation on phones. */
+@media (max-width: 767px) {
+  :global(body):has(:global(.workspace-nav)) .banner {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}

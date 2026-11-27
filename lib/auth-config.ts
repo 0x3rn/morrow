@@ -1,6 +1,11 @@
 import { betterAuth } from "better-auth";
 
 import { createEmailVerificationOptions } from "./auth-verification.ts";
+import {
+  parseConsentCookieFromHeader,
+  saveUserCookieConsent,
+} from "./cookie-consent.ts";
+import { recordSignupLegalConsents } from "./legal-consent.ts";
 import { acceptPendingWorkspaceInvitationsForUser } from "./team-workspaces.ts";
 import { ensureWorkspaceSubscription } from "./workspace-billing.ts";
 
@@ -170,8 +175,29 @@ return betterAuth({
           }),
           after:
             async (
-              user
+              user,
+              ctx
             ) => {
+              const reqHeaders = ctx?.headers ?? ctx?.request?.headers;
+              const userAgent = reqHeaders?.get("user-agent") ?? null;
+
+              await recordSignupLegalConsents(runtimeEnv.DB, {
+                userId: user.id,
+                userAgent,
+              });
+
+              const browserCookieConsent = parseConsentCookieFromHeader(
+                reqHeaders?.get("cookie")
+              );
+              if (browserCookieConsent) {
+                await saveUserCookieConsent(runtimeEnv.DB, {
+                  userId: user.id,
+                  choice: browserCookieConsent.choice,
+                  decidedAt: browserCookieConsent.decidedAt,
+                  userAgent,
+                });
+              }
+
               const workspaceId =
                 crypto.randomUUID();
 

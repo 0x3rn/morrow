@@ -6,6 +6,7 @@ import { betterAuth } from "better-auth";
 import test from "node:test";
 import { createMorrowAuth } from "../lib/auth-config.ts";
 import { sendAuthCode } from "../lib/auth-email.ts";
+import { TERMS_ACCEPTED_HEADER } from "../lib/legal-consent.ts";
 import { getAuthErrorMessage } from "../lib/user-facing-error.ts";
 
 // Exercise Better Auth's real D1 dialect against SQLite, including actual migrations.
@@ -71,15 +72,23 @@ function fixture(t, { configured = true } = {}) {
     },
   });
   const cookies = new Map();
-  async function call(path, body) {
+  async function call(path, body, extraHeaders = {}) {
+    const defaultSignupHeaders =
+      path === "/sign-up/email" ? { [TERMS_ACCEPTED_HEADER]: "true" } : {};
+    const mergedHeaders = {
+      Origin: "http://localhost:3001",
+      "Content-Type": "application/json",
+      "cf-connecting-ip": "192.0.2.10",
+      Cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join("; "),
+      ...defaultSignupHeaders,
+      ...extraHeaders,
+    };
+    for (const [k, v] of Object.entries(mergedHeaders)) {
+      if (v === undefined) delete mergedHeaders[k];
+    }
     const response = await auth.handler(new Request(`http://localhost:3001/api/auth${path}`, {
       method: body === undefined ? "GET" : "POST",
-      headers: {
-        Origin: "http://localhost:3001",
-        "Content-Type": "application/json",
-        "cf-connecting-ip": "192.0.2.10",
-        Cookie: [...cookies].map(([key, value]) => `${key}=${value}`).join("; "),
-      },
+      headers: mergedHeaders,
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     }));
     for (const cookie of response.headers.getSetCookie()) {

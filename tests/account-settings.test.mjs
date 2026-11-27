@@ -6,6 +6,7 @@ import {betterAuth} from 'better-auth';
 import test from 'node:test';
 import {createMorrowAuth} from '../lib/auth-config.ts';
 import {createAccountSettings} from '../lib/account-settings.ts';
+import {TERMS_ACCEPTED_HEADER} from '../lib/legal-consent.ts';
 
 function fixture(t,{realPassword=false}={}) {
  const sqlite=new DatabaseSync(':memory:');
@@ -26,7 +27,8 @@ function fixture(t,{realPassword=false}={}) {
   const cookies=new Map();
   const headers=()=>({Origin:'http://localhost:3001','Content-Type':'application/json','cf-connecting-ip':`192.0.2.${counter+10}`,Cookie:[...cookies].map(([k,v])=>`${k}=${v}`).join('; ')});
   async function call(path,body) {
-   const response=await auth.handler(new Request('http://localhost:3001/api/auth'+path,{method:body===undefined?'GET':'POST',headers:headers(),...(body===undefined?{}:{body:JSON.stringify(body)})}));
+   const extra=path==='/sign-up/email'?{[TERMS_ACCEPTED_HEADER]:'true'}:{};
+   const response=await auth.handler(new Request('http://localhost:3001/api/auth'+path,{method:body===undefined?'GET':'POST',headers:{...headers(),...extra},...(body===undefined?{}:{body:JSON.stringify(body)})}));
    for(const cookie of response.headers.getSetCookie()){const pair=cookie.split(';')[0],i=pair.indexOf('='),key=pair.slice(0,i),value=pair.slice(i+1);if(!value||/max-age=0/i.test(cookie))cookies.delete(key);else cookies.set(key,value);}
    const bodyResult=await response.json().catch(()=>null);return {status:response.status,body:bodyResult};
   }

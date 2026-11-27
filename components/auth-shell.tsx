@@ -2,20 +2,11 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import styles from "./auth-shell.module.css";
 import { BrandLogo } from "./marketing/brand-logo";
-import { ThemeToggle } from "./theme-toggle";
 
 type AuthShellProps = {
   children: ReactNode;
   mode: "login" | "register";
 };
-
-function BackIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="M16 10H5M9 5l-5 5 5 5" />
-    </svg>
-  );
-}
 
 export function AuthShell({ children, mode }: AuthShellProps) {
   const isLogin = mode === "login";
@@ -57,16 +48,6 @@ export function AuthShell({ children, mode }: AuthShellProps) {
             <BrandLogo className={styles.brandLogo} />
             <span>Morrow</span>
           </Link>
-          <div className={styles.authHeaderActions}>
-            <div className={styles.themeSlot}>
-              <ThemeToggle />
-            </div>
-            <Link className={styles.backLink} href="/">
-              <BackIcon />
-              <span className={styles.desktopBack}>Back to Morrow</span>
-              <span className={styles.mobileHome}>Home</span>
-            </Link>
-          </div>
         </header>
 
         <div className={styles.authContent}>

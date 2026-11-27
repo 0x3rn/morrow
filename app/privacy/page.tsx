@@ -311,10 +311,21 @@ export default function PrivacyPage() {
             <strong>CSRF Protection Tokens:</strong> Cryptographic tokens to prevent cross-site
             request forgery across authenticated dashboard routes.
           </li>
+          <li>
+            <strong>Cookie Preference Storage:</strong> A first-party cookie (and account record
+            when signed in) that remembers whether you accepted or rejected optional analytics
+            cookies.
+          </li>
+          <li>
+            <strong>Optional Analytics Cookies (Google Analytics):</strong> Our Google tag runs
+            with Google Consent Mode v2 set to denied by default, so analytics cookies are stored
+            only if you click &ldquo;Accept&rdquo; on our cookie notice to help us understand site
+            traffic and improve Morrow. If you click &ldquo;Reject,&rdquo; analytics storage stays
+            denied and any existing Google Analytics cookies are cleared.
+          </li>
         </ul>
         <p className={styles.bodyText}>
-          We do not deploy third-party advertising cookies, social media tracking pixels, or
-          behavioral analytics scripts.
+          We do not deploy third-party advertising cookies or social media tracking pixels.
         </p>
       </section>
 

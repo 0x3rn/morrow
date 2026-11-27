@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-// import Script from "next/script";
+import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -32,8 +32,23 @@ export const metadata: Metadata = {
   },
 };
 
-// Google Analytics (uncomment when ready to implement Google Ads / analytics)
-// const GA_MEASUREMENT_ID = "G-BL73YGP427";
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-BL73YGP427";
+
+// Google Consent Mode v2: deny analytics and ad storage before the Google tag
+// executes so no analytics cookies are stored until the visitor clicks Accept.
+const GOOGLE_TAG_INIT_SCRIPT = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  wait_for_update: 500
+});
+gtag('js', new Date());
+`.trim();
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -42,27 +57,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {GA_MEASUREMENT_ID ? (
+          <>
+            <script
+              dangerouslySetInnerHTML={{ __html: GOOGLE_TAG_INIT_SCRIPT }}
+            />
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`}
+            />
+          </>
+        ) : null}
+      </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
-        {/* Google Analytics tag (gtag.js) - uncomment when ready to implement:
-        <Script
-          strategy="afterInteractive"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-
-              gtag('config', '${GA_MEASUREMENT_ID}');
-            `,
-          }}
-        />
-        */}
+        <ThemeProvider>
+          {children}
+          <CookieConsentBanner />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use server";
 
 import { auth } from "@/lib/auth";
+import { runConsentedPlanChange } from "@/lib/legal-consent";
 import {
   initiateOrUpdateWorkspaceSubscription,
   updateWorkspaceSubscriptionCancellationWithPolar,
@@ -51,6 +52,7 @@ export async function changeSubscriptionPlanAction(
   formData: FormData,
 ): Promise<WorkspaceActionResult> {
   try {
+    const requestHeaders = await headers();
     const user = await requireAuthenticatedUser();
     const activeWorkspace =
       await requireActiveWorkspaceMembership(
@@ -69,16 +71,29 @@ export async function changeSubscriptionPlanAction(
       billingIntervalRaw.trim().length > 0
         ? billingIntervalRaw.trim()
         : undefined;
+    const refundPolicyAccepted =
+      formData.get("refundPolicyAccepted") === "true";
 
-    const result =
-      await initiateOrUpdateWorkspaceSubscription(env, {
-        actorUserId: user.id,
-        actorEmail: user.email,
-        actorName: user.name,
+    const result = await runConsentedPlanChange(
+      env.DB,
+      {
+        userId: user.id,
         workspaceId: activeWorkspace.id,
         planId,
         billingInterval,
-      });
+        refundPolicyAccepted,
+        userAgent: requestHeaders.get("user-agent"),
+      },
+      () =>
+        initiateOrUpdateWorkspaceSubscription(env, {
+          actorUserId: user.id,
+          actorEmail: user.email,
+          actorName: user.name,
+          workspaceId: activeWorkspace.id,
+          planId,
+          billingInterval,
+        }),
+    );
 
     revalidateBillingAndWorkspacePaths();
 
@@ -98,6 +113,7 @@ export async function updateBillingIntervalAction(
   formData: FormData,
 ): Promise<WorkspaceActionResult> {
   try {
+    const requestHeaders = await headers();
     const user = await requireAuthenticatedUser();
     const activeWorkspace =
       await requireActiveWorkspaceMembership(
@@ -108,6 +124,8 @@ export async function updateBillingIntervalAction(
     const billingInterval = String(
       formData.get("billingInterval") ?? "",
     ).trim();
+    const refundPolicyAccepted =
+      formData.get("refundPolicyAccepted") === "true";
 
     const currentSubscription =
       await getWorkspaceSubscription(
@@ -116,20 +134,31 @@ export async function updateBillingIntervalAction(
       );
 
     // If the workspace has an active Polar subscription, switching billing interval
-    // must update the variant on Polar first.
+    // must update the variant on Polar first and record Refund Policy consent.
     if (
       currentSubscription.providerSubscriptionId &&
       currentSubscription.status !== "canceled"
     ) {
-      const result =
-        await initiateOrUpdateWorkspaceSubscription(env, {
-          actorUserId: user.id,
-          actorEmail: user.email,
-          actorName: user.name,
+      const result = await runConsentedPlanChange(
+        env.DB,
+        {
+          userId: user.id,
           workspaceId: activeWorkspace.id,
           planId: currentSubscription.planId,
           billingInterval,
-        });
+          refundPolicyAccepted,
+          userAgent: requestHeaders.get("user-agent"),
+        },
+        () =>
+          initiateOrUpdateWorkspaceSubscription(env, {
+            actorUserId: user.id,
+            actorEmail: user.email,
+            actorName: user.name,
+            workspaceId: activeWorkspace.id,
+            planId: currentSubscription.planId,
+            billingInterval,
+          }),
+      );
 
       revalidateBillingAndWorkspacePaths();
 

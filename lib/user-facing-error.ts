@@ -252,6 +252,9 @@ export function getAuthErrorMessage(
   if (error.code === "INVALID_EMAIL") {
     return "Please enter a valid email address.";
   }
+  if (error.code === "TERMS_NOT_ACCEPTED") {
+    return "Please agree to the Terms of Service and Privacy Policy before creating an account.";
+  }
   if (error.code === "INVALID_EMAIL_OR_PASSWORD") {
     return "Invalid email or password.";
   }

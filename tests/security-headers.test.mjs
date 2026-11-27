@@ -45,10 +45,20 @@ test("production CSP blocks framing, plugins, foreign forms and eval", async () 
   assert.deepEqual(directives.get("object-src"), ["'none'"]);
   assert.deepEqual(directives.get("base-uri"), ["'self'"]);
   assert.deepEqual(directives.get("form-action"), ["'self'"]);
-  assert.deepEqual(directives.get("connect-src"), ["'self'"]);
+  assert.deepEqual(directives.get("connect-src"), [
+    "'self'",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://www.googletagmanager.com",
+  ]);
   assert.ok(directives.has("upgrade-insecure-requests"));
   assert.ok(!directives.get("script-src").includes("'unsafe-eval'"));
-  assert.ok(!directives.get("script-src").some((value) => value === "*" || value.startsWith("http")));
+  assert.deepEqual(directives.get("script-src"), [
+    "'self'",
+    "'unsafe-inline'",
+    "https://www.googletagmanager.com",
+  ]);
 });
 
 test("development keeps HSTS and upgrade-insecure-requests off so localhost still works", async () => {

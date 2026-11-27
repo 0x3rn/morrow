@@ -133,8 +133,7 @@
   padding: 0 20px calc(32px + env(safe-area-inset-bottom));
 }
 
-/* Phones: brand and Home share the first row; the theme switch (179px wide)
-   drops to its own row instead of overlapping them. */
+/* Phones: show the Morrow brand at the top of the auth panel. */
 .authHeader {
   display: flex;
   flex-wrap: wrap;
@@ -145,57 +144,9 @@
   padding-block: 4px;
 }
 
-.authHeaderActions {
-  display: contents;
-}
-
 .mobileBrand {
-  order: 1;
   color: var(--foreground);
   font-size: 19px;
-}
-
-.backLink {
-  order: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  margin-left: auto;
-  color: var(--muted-foreground);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.backLink:hover {
-  color: var(--foreground);
-}
-
-.backLink svg {
-  width: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.themeSlot {
-  order: 3;
-  display: flex;
-  flex-basis: 100%;
-  justify-content: flex-start;
-  padding-bottom: 4px;
-}
-
-.mobileHome {
-  display: inline;
-}
-
-.desktopBack {
-  display: none;
 }
 
 .authContent {
@@ -387,6 +338,38 @@
   text-decoration: none;
 }
 
+.consentCheckbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.consentCheckbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.consentCheckbox a {
+  color: var(--foreground);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--input);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.consentCheckbox a:hover {
+  text-decoration-color: var(--primary-text);
+}
+
 .error {
   margin: 0;
   padding: 12px 14px;
@@ -414,12 +397,21 @@
   transition: background-color 150ms ease-out;
 }
 
-.submit:hover:not(:disabled) {
+.submit:hover:not(:disabled):not(.submitBlocked) {
   background: var(--primary-hover);
 }
 
-.submit:active:not(:disabled) {
+.submit:active:not(:disabled):not(.submitBlocked) {
   background: var(--primary-active);
+}
+
+.submitBlocked,
+.submitBlocked:hover,
+.submitBlocked:active {
+  background: var(--muted);
+  border-color: var(--border);
+  color: var(--muted-foreground);
+  cursor: not-allowed;
 }
 
 .submit:disabled {
@@ -464,37 +456,11 @@
   outline-offset: 2px;
 }
 
-.shell input:focus,
+.shell input:not([type="checkbox"]):focus,
 .shell input:focus-visible {
   border-color: var(--ring);
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-}
-
-/* Wide phones and small tablets: everything fits on one header row. */
-@media (min-width: 520px) {
-  .authHeaderActions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-left: auto;
-    order: 2;
-  }
-
-  .mobileBrand {
-    order: 1;
-  }
-
-  .backLink {
-    order: 0;
-    margin-left: 0;
-  }
-
-  .themeSlot {
-    order: 0;
-    flex-basis: auto;
-    padding-bottom: 0;
-  }
 }
 
 @media (min-width: 700px) and (max-width: 959px) {
@@ -542,19 +508,6 @@
   }
 
   .authHeader {
-    flex-wrap: nowrap;
-    padding-block: 0;
-  }
-
-  .mobileBrand {
-    display: none;
-  }
-
-  .desktopBack {
-    display: inline;
-  }
-
-  .mobileHome {
     display: none;
   }
 

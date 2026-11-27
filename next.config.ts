@@ -7,9 +7,11 @@ const isProduction = process.env.NODE_ENV === "production";
  *
  * Scripts keep 'unsafe-inline' because the framework streams inline RSC payload
  * scripts and next-themes injects an inline theme script; a nonce-based policy
- * needs a request-time proxy and is tracked as a follow-up. Every other
- * directive is locked down so injected markup cannot load remote scripts,
- * embed the app, post forms elsewhere or change the base URL.
+ * needs a request-time proxy and is tracked as a follow-up. Google Tag Manager
+ * and Google Analytics endpoints are explicitly allowlisted for visitors who
+ * opt into optional analytics cookies. Every other directive is locked down so
+ * injected markup cannot load arbitrary remote scripts, embed the app, post
+ * forms elsewhere or change the base URL.
  *
  * img-src allows any https origin because competitor favicons are loaded from
  * the competitor's own site.
@@ -17,11 +19,11 @@ const isProduction = process.env.NODE_ENV === "production";
 function buildContentSecurityPolicy() {
   const directives = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"}`,
+    `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isProduction ? "" : " 'unsafe-eval'"}`,
     `style-src 'self' 'unsafe-inline'${isProduction ? "" : " https://fonts.googleapis.com"}`,
     `font-src 'self' data:${isProduction ? "" : " https://fonts.gstatic.com"}`,
     "img-src 'self' data: blob: https:",
-    `connect-src 'self'${isProduction ? "" : " ws: wss:"}`,
+    `connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${isProduction ? "" : " ws: wss:"}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

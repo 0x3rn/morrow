@@ -1,4 +1,5 @@
 import { MobilePlanSelector } from "@/components/mobile-plan-selector";
+import { SubscriptionCheckoutConfirm } from "@/components/subscription-checkout-confirm";
 import {
   WorkspaceActionForm,
   WorkspaceSubmitButton,
@@ -510,40 +511,63 @@ export default async function BillingPage() {
                     {!isEffectiveCurrentPlan ? (
                       <div className="billing-plan-card-cta mt-6 pt-4 border-t border-border">
                         {canManageBilling ? (
-                          <WorkspaceActionForm
-                            action={changeSubscriptionPlanAction}
-                            successMessage={`Subscription plan updated to ${plan.name}.`}
-                          >
-                            <input type="hidden" name="planId" value={plan.id} />
-                            <input
-                              type="hidden"
-                              name="billingInterval"
-                              value={cardInterval}
-                            />
-                            <WorkspaceSubmitButton
-                              pendingLabel={
+                          plan.id === "free" ? (
+                            <WorkspaceActionForm
+                              action={changeSubscriptionPlanAction}
+                              successMessage={`Subscription plan updated to ${plan.name}.`}
+                            >
+                              <input type="hidden" name="planId" value={plan.id} />
+                              <input
+                                type="hidden"
+                                name="billingInterval"
+                                value={cardInterval}
+                              />
+                              <WorkspaceSubmitButton
+                                pendingLabel="Switching…"
+                                disabled={!transition.allowed}
+                                className="workspace-panel-trigger workspace-panel-secondary w-full"
+                              >
+                                Switch to {plan.name}
+                              </WorkspaceSubmitButton>
+                            </WorkspaceActionForm>
+                          ) : (
+                            <SubscriptionCheckoutConfirm
+                              planId={plan.id}
+                              planName={plan.name}
+                              planTagline={plan.tagline}
+                              billingInterval={cardInterval}
+                              monthlyPriceUsd={displayedMonthlyPrice}
+                              annualTotalUsd={plan.annualMonthlyPriceUsd * 12}
+                              triggerLabel={
                                 transition.direction === "upgrade"
-                                  ? "Upgrading…"
-                                  : "Switching…"
+                                  ? `Upgrade to ${plan.name}`
+                                  : transition.direction === "same"
+                                    ? cardInterval === "annual"
+                                      ? `Switch ${plan.name} to annual`
+                                      : `Switch ${plan.name} to monthly`
+                                    : `Switch to ${plan.name}`
                               }
-                              disabled={!transition.allowed}
-                              className={
+                              triggerClassName={
                                 transition.direction === "upgrade" ||
                                 (transition.direction === "same" &&
                                   cardInterval === "annual")
                                   ? "workspace-primary w-full"
                                   : "workspace-panel-trigger workspace-panel-secondary w-full"
                               }
-                            >
-                              {transition.direction === "upgrade"
-                                ? `Upgrade to ${plan.name}`
-                                : transition.direction === "same"
-                                  ? cardInterval === "annual"
-                                    ? `Switch ${plan.name} to annual`
-                                    : `Switch ${plan.name} to monthly`
-                                  : `Switch to ${plan.name}`}
-                            </WorkspaceSubmitButton>
-                          </WorkspaceActionForm>
+                              disabled={!transition.allowed}
+                              pendingLabel={
+                                transition.direction === "upgrade"
+                                  ? "Upgrading…"
+                                  : "Switching…"
+                              }
+                              isCheckoutRedirect={
+                                !subscription.providerSubscriptionId ||
+                                subscription.status === "canceled"
+                              }
+                              action={changeSubscriptionPlanAction}
+                              successMessage={`Subscription plan updated to ${plan.name}.`}
+                            />
+                          )
                         ) : (
                           <div className="text-xs text-muted-foreground">
                             Only the account Owner can switch to {plan.name}.

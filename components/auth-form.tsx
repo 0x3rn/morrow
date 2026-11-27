@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import {
+  TERMS_ACCEPTED_HEADER,
+  TERMS_REQUIRED_MESSAGE,
+} from "@/lib/legal-consent";
 import { getAuthErrorMessage } from "@/lib/user-facing-error";
 import { PasswordField } from "./password-field";
 import styles from "./auth-shell.module.css";
@@ -13,6 +18,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [code, setCode] = useState("");
   const [step, setStep] = useState<Step>("credentials");
   const [error, setError] = useState("");
@@ -44,10 +50,17 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     event.preventDefault();
     setError("");
     setNotice("");
+    if (isRegister && !termsAccepted) {
+      setError(TERMS_REQUIRED_MESSAGE);
+      return;
+    }
     setIsLoading(true);
     try {
       if (isRegister) {
-        const result = await authClient.signUp.email({ name: name.trim(), email: email.trim(), password });
+        const result = await authClient.signUp.email(
+          { name: name.trim(), email: email.trim(), password },
+          { headers: { [TERMS_ACCEPTED_HEADER]: "true" } },
+        );
         if (result.error) {
           // Creation may succeed before delivery fails; allow resending without re-registering.
           if (result.error.code === "EMAIL_DELIVERY_UNAVAILABLE") {
@@ -190,8 +203,48 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           autoComplete={isRegister ? "new-password" : "current-password"} placeholder={isRegister ? "Create a password" : "Enter your password"} disabled={isLoading} />
         {isRegister && <p className={styles.fieldHint}>At least 8 characters.</p>}
       </div>
+      {isRegister && (
+        <label className={styles.consentCheckbox} htmlFor="terms-accepted">
+          <input
+            id="terms-accepted"
+            type="checkbox"
+            checked={termsAccepted}
+            onChange={(event) => {
+              const checked = event.target.checked;
+              setTermsAccepted(checked);
+              if (checked && error === TERMS_REQUIRED_MESSAGE) {
+                setError("");
+              }
+            }}
+            disabled={isLoading}
+          />
+          <span>
+            By signing up, you accept our{" "}
+            <Link href="/terms" target="_blank" rel="noopener noreferrer">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" target="_blank" rel="noopener noreferrer">
+              Privacy Policy
+            </Link>
+            .
+          </span>
+        </label>
+      )}
       {error && <p className={styles.error} role="alert">{error}</p>}
-      <button className={styles.submit} type="submit" disabled={isLoading}>
+      <button
+        className={`${styles.submit}${isRegister && !termsAccepted ? ` ${styles.submitBlocked}` : ""}`}
+        type="submit"
+        disabled={isLoading}
+        aria-disabled={isRegister && !termsAccepted ? true : undefined}
+        onClick={(event) => {
+          if (isRegister && !termsAccepted && !isLoading) {
+            event.preventDefault();
+            setNotice("");
+            setError(TERMS_REQUIRED_MESSAGE);
+          }
+        }}
+      >
         {isLoading ? "Please wait…" : isRegister ? "Create account" : "Continue"}
       </button>
     </form>

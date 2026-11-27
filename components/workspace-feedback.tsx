@@ -21,7 +21,7 @@ export function WorkspaceFeedback({ children }: { children: ReactNode }) {
     if (!notice) return;
     // Keep feedback above an open modal and move it back when the modal closes
     // or its record disappears after a removal.
-    const updateTarget = () => setTarget(document.querySelector(".workspace-panel[open], .workspace-switcher-dialog[open], .billing-plan-dialog[open]") || document.querySelector(".morrow-dashboard"));
+    const updateTarget = () => setTarget(document.querySelector(".billing-confirm-dialog[open], .workspace-panel[open], .workspace-switcher-dialog[open], .billing-plan-dialog[open]") || document.querySelector(".morrow-dashboard"));
     updateTarget();
     const observer = new MutationObserver(updateTarget);
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });

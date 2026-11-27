@@ -2935,6 +2935,26 @@ export async function processPolarWebhook(
             checkoutSessionRow.id,
           ),
       );
+
+      const consentOutcome =
+        mappedState.status === "active" ||
+        mappedState.status === "trialing"
+          ? "completed"
+          : "failed";
+      statements.push(
+        db
+          .prepare(
+            `
+              UPDATE refund_policy_consents
+              SET
+                outcome = ?,
+                updated_at = CURRENT_TIMESTAMP
+              WHERE checkout_session_id = ?
+                AND outcome = 'checkout_created'
+            `,
+          )
+          .bind(consentOutcome, checkoutSessionRow.id),
+      );
     }
 
     statements.push(
