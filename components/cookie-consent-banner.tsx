@@ -199,7 +199,7 @@ export function CookieConsentBanner() {
       <h2 id="cookie-consent-title">Morrow uses cookies</h2>
       <p>
         Essential cookies are needed for security and to keep you signed in.
-        Optional cookies (Google Analytics tracking) help us improve the site.
+        Optional cookies help us improve the site.
         Read our <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <div className={styles.actions}>
