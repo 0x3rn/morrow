@@ -1,14 +1,14 @@
 import styles from "@/app/page.module.css";
 
-const supportingPoints = ["Monitor an entire page by default.", "Narrow monitoring to selected sections when needed.", "Ignore regions that update constantly.", "Keep each captured page as source evidence."];
+const supportingPoints = ["Monitor an entire page by default.", "Narrow monitoring to selected sections when needed.", "Skip the parts that update all the time", "Keep a copy of each page we checked"];
 
 export function MonitoringScopePreview() {
   return (
     <section className={styles.scopeSection} id="monitoring-scope">
       <div className={`${styles.container} ${styles.scopeGrid}`}>
-        <div className={styles.scopeCopy}><p className={styles.sectionLabel}>Control the scope</p><h2>Watch the part of the page you actually care about.</h2><p>A changing footer, rotating testimonial or live counter should not create a change record.</p><p>Monitor specific sections and tell Morrow which regions to ignore.</p><ul>{supportingPoints.map((point) => <li key={point}>{point}</li>)}</ul></div>
+        <div className={styles.scopeCopy}><p className={styles.sectionLabel}>Choose what gets checked</p><h2>Watch the part of the page you actually care about.</h2><p>A footer, a rotating review or a live counter should not show up as a real change.</p><p>Monitor specific sections and tell Morrow which regions to ignore.</p><ul>{supportingPoints.map((point) => <li key={point}>{point}</li>)}</ul></div>
         <div className={styles.scopePreview} role="group" aria-label="Illustrative monitoring scope interface">
-          <div className={styles.previewTop}><strong>Monitoring scope</strong><span>Selected sections</span></div>
+          <div className={styles.previewTop}><strong>What gets checked</strong><span>Selected sections</span></div>
           <p className={styles.previewDescription}>Choose which parts of this page Morrow should compare and which parts to ignore.</p>
           <div className={styles.scopeColumns}>
             <div><p>Sections to monitor</p><div className={styles.selectorField}>.pricing-table</div><small>One CSS selector per line. Leave empty to monitor the whole page.</small></div>

@@ -108,7 +108,7 @@ export default async function TeamWorkspacesPage() {
             </h1>
 
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-[15px]">
-              Collaborate on shared competitor intelligence across workspaces with role-based permissions for Owners, Admins, Members, and Viewers.
+              Share pages and alerts with other people. Owners, admins, members, and viewers can do different things.
             </p>
           </div>
 
@@ -119,7 +119,7 @@ export default async function TeamWorkspacesPage() {
             >
               <div>
                 <p className="text-sm leading-6 text-muted-foreground">
-                  Create a dedicated workspace to separate competitors, monitored pages, and notification channels by team, client, or business unit.
+                  Create a workspace to keep sites, pages, and alerts separate for a project or a group.
                 </p>
 
                 <WorkspaceActionForm
@@ -546,7 +546,7 @@ export default async function TeamWorkspacesPage() {
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
                 Everyone in{" "}
                 <strong>{activeWorkspace.name}</strong>{" "}
-                shares access to its tracked competitors, monitored page snapshots, and change insights according to their role.
+                can see the sites, saved page versions, and change history here, depending on their role.
               </p>
             </div>
 
@@ -850,7 +850,7 @@ export default async function TeamWorkspacesPage() {
               <div>
                 <h2>Workspace roles &amp; permissions</h2>
                 <p className="workspace-section-helper">
-                  Reference matrix for what each role can access and modify inside a shared Morrow workspace.
+                  What each role can see and change in a shared workspace.
                 </p>
               </div>
             </div>

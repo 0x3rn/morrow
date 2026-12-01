@@ -215,7 +215,7 @@ export function buildAvailabilityNotice(
         describeProblem(current),
 
       whyItMatters:
-        "This looks like a problem on their side, not a change to the page. Morrow will tell you when it works normally again.",
+        "This looks like a problem with their website, not a page edit. Morrow will tell you when it loads normally again.",
     };
   }
 
@@ -223,13 +223,12 @@ export function buildAvailabilityNotice(
     return {
       summary:
         describeRecovery(
-          previous,
-          current
+          previous
         ),
 
       whyItMatters:
         options.comparingWithEarlierVersion
-          ? "This is not an edit by the competitor. Morrow is now comparing the page with the last good version from before the problem, and will send a separate alert if anything changed."
+          ? "This is not an edit. Morrow is comparing the page with the last good copy and will alert you to real changes."
           : "This is not an edit by the competitor. Morrow will compare future checks against this working version of the page.",
     };
   }
@@ -248,37 +247,21 @@ function describeProblem(
       return "The page stopped showing content. It loaded, but came back empty.";
 
     default:
-      return `The page stopped loading. It returned an error (HTTP ${formatStatus(
-        current.httpStatus
-      )}) instead of its normal content.`;
+      return "The page stopped loading. It returned an error instead of its normal content.";
   }
 }
 
 function describeRecovery(
-  previous: PageHealth,
-  current: PageHealth
+  previous: PageHealth
 ) {
   switch (previous.reason) {
     case "error_page":
-      return "The page is working again. The last check showed an error message; now it shows its normal content.";
+      return "The page is working again. It showed an error last time and now shows its normal content.";
 
     case "blank":
       return "The page has content again. The last check came back empty.";
 
     default:
-      return `The page is loading again. The last check returned an error (HTTP ${formatStatus(
-        previous.httpStatus
-      )}); now it loads normally (HTTP ${formatStatus(
-        current.httpStatus
-      )}).`;
+      return "The page is loading again. It failed last time and now loads normally.";
   }
-}
-
-function formatStatus(
-  status: number | null | undefined
-) {
-  return typeof status === "number" &&
-    Number.isFinite(status)
-    ? String(Math.trunc(status))
-    : "unknown";
 }

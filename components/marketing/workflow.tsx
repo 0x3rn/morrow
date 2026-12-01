@@ -1,9 +1,9 @@
 import styles from "@/app/page.module.css";
 
 const stages = [
-  { verb: "Choose", title: "Choose what to monitor", text: "Add a competitor page, monitor the whole page or narrow the watch to specific sections. Mark regions that should be ignored.", detail: "Whole page  /  Selected sections", icon: "crosshair" },
-  { verb: "Watch", title: "Morrow runs the checks", text: "Morrow captures the page on schedule and compares it with the previous capture.", detail: "Last checked  09:42", icon: "scan" },
-  { verb: "Review", title: "Review the change", text: "Open the summary, significance, changed text and source capture from one change record.", detail: "Pricing · Major", icon: "compare" },
+  { verb: "Choose", title: "Choose what to monitor", text: "Add the page you want to watch. Check the whole page, or just the part that matters. Skip the parts that change all the time.", detail: "Whole page  /  Selected sections", icon: "crosshair" },
+  { verb: "Watch", title: "Morrow runs the checks", text: "Morrow checks the page on a schedule and compares it with the last check.", detail: "Last checked  09:42", icon: "scan" },
+  { verb: "Review", title: "Review the change", text: "Open one record to see a short summary, the old and new text, and a saved copy of the page.", detail: "Pricing · Major", icon: "compare" },
 ] as const;
 
 function WorkflowIcon({ type }: { type: (typeof stages)[number]["icon"] }) {

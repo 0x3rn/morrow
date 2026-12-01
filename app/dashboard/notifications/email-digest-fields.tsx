@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const DIGEST_SCHEDULE_REQUIRED_MESSAGE =
-  "Select at least one digest schedule (Daily, Weekly, or Monthly) to enable scheduled digest emails.";
+  "Choose how often to send summary emails: daily, weekly, or monthly.";
 
 export type EmailDigestPeriodOption = {
   period: string;
@@ -115,7 +115,7 @@ export function EmailDigestFields({
               </strong>
               <span className="block text-xs text-muted-foreground">
                 {scheduledDigestsAvailable
-                  ? "Email me a curated rollup when a scheduled digest includes matching changes"
+                  ? "Email me a summary of matching changes on my chosen schedule"
                   : "Scheduled digests require Personal plan or higher"}
               </span>
             </span>

@@ -93,7 +93,7 @@ export function DashboardOverview({ metrics, usage, monitoringRows, recentChange
     <main className="workspace-page dashboard-overview">
       <header className="workspace-page-heading">
         <h1>Monitoring Overview</h1>
-        <p>Track your competitors, monitored pages, recent changes, and workspace usage.</p>
+        <p>See the pages you watch, what changed, and how much of your plan you use.</p>
       </header>
       <section className="workspace-metrics" aria-label="Monitoring overview">
         <article>
@@ -113,17 +113,17 @@ export function DashboardOverview({ metrics, usage, monitoringRows, recentChange
         <article>
           <div className="workspace-metric-label">Monitored pages</div>
           <div className="workspace-metric-value">{metrics.monitoredPages}</div>
-          <div className="workspace-meta">{metrics.activePages} actively scheduled</div>
+          <div className="workspace-meta">{metrics.activePages} being checked automatically</div>
         </article>
 
         <article>
-          <div className="workspace-metric-label">Meaningful changes</div>
+          <div className="workspace-metric-label">Changes found</div>
           <div className="workspace-metric-value">{metrics.changes}</div>
           <div className="workspace-meta">{metrics.majorChanges} major</div>
         </article>
 
         <article>
-          <div className="workspace-metric-label">Needs attention</div>
+          <div className="workspace-metric-label">Pages needing attention</div>
           <div className="workspace-metric-value">{needsAttentionCount}</div>
           <div className="workspace-meta">
             {metrics.overduePages > 0 && metrics.errorPages > 0 ? (
@@ -143,7 +143,7 @@ export function DashboardOverview({ metrics, usage, monitoringRows, recentChange
                 {metrics.errorPages === 1 ? "capture error" : "capture errors"}
               </span>
             ) : (
-              "overdue or capture errors"
+              "late or failed checks"
             )}
           </div>
         </article>
@@ -155,11 +155,11 @@ export function DashboardOverview({ metrics, usage, monitoringRows, recentChange
             <h2>Monitoring status</h2>
             <Link className="workspace-link" href="/dashboard/competitors">Manage competitors<ArrowUpRightIcon /></Link>
           </div>
-          <p className="workspace-section-helper">Current health derived from scheduler state and the latest capture.</p>
+          <p className="workspace-section-helper">Shows whether each page was checked recently and loaded correctly.</p>
           {monitoringRows.length === 0 ? (
             <div className="workspace-empty">
               <h3>Nothing is being monitored yet</h3>
-              <p>Add a competitor and monitored page to start building your monitoring feed.</p>
+              <p>Add a competitor and a page to watch to get started.</p>
               <Link className="workspace-primary" href="/dashboard/competitors">Add competitor</Link>
             </div>
           ) : (
@@ -174,7 +174,7 @@ export function DashboardOverview({ metrics, usage, monitoringRows, recentChange
                   <div className="workspace-record-meta">
                     <span className={`workspace-badge health-${page.health}`}>{healthLabels[page.health]}</span>
                     <span>{frequencyLabel(page.frequency_minutes)}</span>
-                    <span>HTTP <strong>{page.latest_http_status ?? "—"}</strong></span>
+                    <span>Status <strong>{page.latest_http_status ?? "—"}</strong></span>
                   </div>
                   <dl className="monitoring-timings">
                     <div><dt>Last checked</dt><dd>{formatDateTime(page.last_checked_at, true)}</dd></div>
@@ -188,14 +188,14 @@ export function DashboardOverview({ metrics, usage, monitoringRows, recentChange
         </section>
         <section className="dashboard-usage workspace-surface">
           <div className="workspace-section-heading">
-            <h2>Workspace usage</h2>
+            <h2>Plan usage</h2>
           </div>
           <dl className="workspace-usage-summary">
             <div><dt>Competitors<span className="workspace-meta">Workspace total</span></dt>
               <dd><strong>{metrics.competitors} / {usage.competitorLimit}</strong><span className="workspace-meta">{usage.competitorRemaining} competitor{usage.competitorRemaining === 1 ? "" : "s"} remaining</span></dd></div>
             <div><dt>Monitored pages<span className="workspace-meta">Workspace total</span></dt>
               <dd><strong>{metrics.monitoredPages} / {usage.pageLimit}</strong><span className="workspace-meta">{usage.pageRemaining} page{usage.pageRemaining === 1 ? "" : "s"} remaining</span></dd></div>
-            <div><dt>Per-competitor page cap</dt><dd><strong>{usage.perCompetitorPageLimit}</strong></dd></div>
+            <div><dt>Pages allowed per competitor</dt><dd><strong>{usage.perCompetitorPageLimit}</strong></dd></div>
           </dl>
         </section>
         </div>
@@ -214,7 +214,7 @@ export function DashboardOverview({ metrics, usage, monitoringRows, recentChange
                     <time>{formatDateTime(change.detected_at)}</time>
                   </div>
                   <details className="workspace-change-disclosure">
-                    <summary><h3>{change.summary || "A meaningful competitor change was detected."}</h3></summary>
+                    <summary><h3>{change.summary || "A change was detected on a page you watch."}</h3></summary>
                     <div className="workspace-change-description">
                       {change.why_it_matters && <p>{change.why_it_matters}</p>}
                       <a className="workspace-link" href={`/dashboard/changes/${change.id}`}>View change<ArrowUpRightIcon /></a>

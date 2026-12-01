@@ -57,5 +57,7 @@ node_modules/
 .wrangler/
 .agents/
 /scripts/
+# Local copy audit: boards, decisions, generated findings and screenshots
+/docs/copy-audit/
 # Claude Code local settings
 .claude/

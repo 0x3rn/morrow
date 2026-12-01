@@ -6,7 +6,7 @@ import { BrandLogo } from "./brand-logo";
 const productLinks = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#monitoring-scope", label: "Monitoring scope" },
-  { href: "#capabilities", label: "Capabilities" },
+  { href: "#capabilities", label: "Features" },
   { href: "#use-cases", label: "Use cases" },
 ];
 
@@ -19,7 +19,7 @@ export function Footer() {
             <BrandLogo variant="dark" />
             <span>Morrow</span>
           </Link>
-          <p>Monitor competitor pages and keep a record of what changed.</p>
+          <p>Monitor the pages you care about and keep a record of what changed.</p>
         </div>
         <nav className={styles.footerNav} aria-label="Footer navigation">
           <div>
@@ -39,7 +39,7 @@ export function Footer() {
           <div>
             <p>Account</p>
             <Link href="/login">Log in</Link>
-            <Link href="/register">Register</Link>
+            <Link href="/register">Start monitoring</Link>
           </div>
         </nav>
       </div>

@@ -416,14 +416,14 @@ export function buildChangeEmail(
 
   const summary =
     context.summary?.trim() ||
-    `A meaningful ${context.category} change was detected.`;
+    `Something changed on this page. Open the change to see what.`;
 
   const whyItMatters =
     context.why_it_matters?.trim() ||
     null;
 
   const subject =
-    `${significanceLabel}: ${context.competitor_name} ${context.category} change`;
+    `${context.competitor_name}: ${context.category} page changed`;
 
   const escapedCompetitor =
     escapeHtml(
@@ -509,7 +509,7 @@ export function buildChangeEmail(
             margin-bottom:12px;
           "
         >
-          Morrow competitor alert
+          Morrow change alert
         </div>
 
         <h1
@@ -642,7 +642,7 @@ export function buildChangeEmail(
               text-decoration:none;
             "
           >
-            Open competitor
+            Open page
           </a>
         </div>
       </div>
@@ -663,7 +663,7 @@ export function buildChangeEmail(
   `.trim();
 
   const textParts = [
-    "Morrow competitor alert",
+    "Morrow change alert",
     "",
     context.competitor_name,
     context.competitor_domain,
@@ -688,7 +688,7 @@ export function buildChangeEmail(
     `Monitored page: ${context.monitored_page_url}`,
     "",
     `View change: ${changeUrl}`,
-    `Open competitor: ${competitorUrl}`
+    `Open page: ${competitorUrl}`
   );
 
   return {
@@ -1648,11 +1648,7 @@ export function buildDigestEmail(
   const { totals, competitors } =
     digest.content;
 
-  const subject = `${periodLabel} competitor digest: ${totals.changes} meaningful ${
-    totals.changes === 1
-      ? "change"
-      : "changes"
-  }`;
+  const subject = `${periodLabel} update: ${totals.changes} page changes`;
 
   const competitorBlocksHtml =
     competitors
@@ -1675,7 +1671,7 @@ export function buildDigestEmail(
               const summary =
                 escapeHtml(
                   chg.summary?.trim() ||
-                    `Meaningful ${chg.category} change detected.`
+                    `A change was detected on this page.`
                 );
               const badge =
                 escapeHtml(
@@ -1721,18 +1717,10 @@ export function buildDigestEmail(
     <div style="max-width:640px;margin:0 auto;padding:32px 20px;">
       <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;">
         <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#4f46e5;margin-bottom:12px;">
-          Morrow ${escapedPeriodLabel} digest
+          Morrow ${escapedPeriodLabel} update
         </div>
         <h1 style="margin:0;font-size:24px;line-height:1.3;color:#0f172a;">
-          ${totals.changes} meaningful ${
-            totals.changes === 1
-              ? "change"
-              : "changes"
-          } across ${competitors.length} ${
-            competitors.length === 1
-              ? "competitor"
-              : "competitors"
-          }
+          ${totals.changes} page changes across ${competitors.length} sites
         </h1>
         <div style="margin-top:8px;font-size:13px;color:#64748b;">
           Major: ${totals.major} &nbsp;•&nbsp; Moderate: ${totals.moderate} &nbsp;•&nbsp; Minor: ${totals.minor}
@@ -1755,15 +1743,7 @@ export function buildDigestEmail(
   const textLines = [
     `Morrow ${periodLabel} digest`,
     "",
-    `${totals.changes} meaningful ${
-      totals.changes === 1
-        ? "change"
-        : "changes"
-    } across ${competitors.length} ${
-      competitors.length === 1
-        ? "competitor"
-        : "competitors"
-    }`,
+    `${totals.changes} page changes across ${competitors.length} sites`,
     `Major: ${totals.major} • Moderate: ${totals.moderate} • Minor: ${totals.minor}`,
   ];
 
@@ -1786,7 +1766,7 @@ export function buildDigestEmail(
       textLines.push(
         `- [${capitalize(chg.significance)} ${capitalize(chg.category)}] ${
           chg.summary?.trim() ||
-          `Meaningful ${chg.category} change detected.`
+          `A change was detected on this page.`
         }`
       );
     }

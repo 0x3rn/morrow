@@ -303,7 +303,7 @@ export async function getWorkspaceNotificationSettings(
 
   if (!workspace) {
     throw new Error(
-      "No workspace found for this account.",
+      "We couldn't find a workspace for your account. Refresh the page, and contact support if it keeps happening.",
     );
   }
 
@@ -600,7 +600,7 @@ export async function saveUserEmailNotificationPreferences(
 
   if (!workspace) {
     throw new Error(
-      "No workspace found for this account.",
+      "We couldn't find a workspace for your account. Refresh the page, and contact support if it keeps happening.",
     );
   }
 
@@ -637,7 +637,7 @@ export async function saveUserEmailNotificationPreferences(
     normalizedDigestPeriods.length === 0
   ) {
     throw new Error(
-      "Choose at least one digest schedule when scheduled digest emails are enabled.",
+      "Choose how often to send summary emails, or turn summary emails off.",
     );
   }
 
@@ -754,7 +754,7 @@ function buildValidatedExternalConfigJson(
 
       if (!webhookUrl) {
         throw new Error(
-          "Slack incoming webhook URL is required.",
+          "Enter your Slack webhook address to continue.",
         );
       }
 
@@ -837,7 +837,7 @@ function buildValidatedExternalConfigJson(
 
       if (!url) {
         throw new Error(
-          "Webhook destination HTTPS URL is required.",
+          "Enter the https address that should receive alerts.",
         );
       }
 
@@ -876,13 +876,13 @@ export async function createWorkspaceExternalChannel(
 
   if (!workspace) {
     throw new Error(
-      "No workspace found for this account.",
+      "We couldn't find a workspace for your account. Refresh the page, and contact support if it keeps happening.",
     );
   }
 
   if (!workspace.canManageExternalChannels) {
     throw new Error(
-      "Only workspace Owners and Admins can manage external delivery channels.",
+      "Only owners and admins can change notification channels. Ask one of them to make this change.",
     );
   }
 
@@ -907,7 +907,7 @@ export async function createWorkspaceExternalChannel(
 
   if (!input.sendChanges && !input.sendDigests) {
     throw new Error(
-      "Enable at least one delivery trigger (instant change alerts or scheduled digests) for this channel.",
+      "Choose at least one thing to send: instant alerts, scheduled summaries, or both.",
     );
   }
 
@@ -1018,7 +1018,7 @@ export async function createWorkspaceExternalChannel(
   } catch (error) {
     if (isUniqueConstraintError(error)) {
       throw new Error(
-        "A delivery channel with this name already exists for that integration type.",
+        "You already have a channel with this name. Choose a different name.",
       );
     }
     throw error;
@@ -1088,19 +1088,19 @@ export async function updateWorkspaceExternalChannel(
     )
   ) {
     throw new Error(
-      "Only workspace Owners and Admins can manage external delivery channels.",
+      "Only owners and admins can change notification channels. Ask one of them to make this change.",
     );
   }
 
   if (!isExternalChannelType(existing.channel)) {
     throw new Error(
-      `Unsupported external notification channel: ${existing.channel}`,
+      `This channel type isn't supported (${existing.channel}). Choose Slack, Telegram, or a webhook.`,
     );
   }
 
   if (!input.sendChanges && !input.sendDigests) {
     throw new Error(
-      "Enable at least one delivery trigger (instant change alerts or scheduled digests) for this channel.",
+      "Choose at least one thing to send: instant alerts, scheduled summaries, or both.",
     );
   }
 
@@ -1254,7 +1254,7 @@ export async function toggleWorkspaceExternalChannelStatus(
     )
   ) {
     throw new Error(
-      "Only workspace Owners and Admins can manage external delivery channels.",
+      "Only owners and admins can change notification channels. Ask one of them to make this change.",
     );
   }
 
@@ -1335,7 +1335,7 @@ export async function removeWorkspaceExternalChannel(
     )
   ) {
     throw new Error(
-      "Only workspace Owners and Admins can manage external delivery channels.",
+      "Only owners and admins can change notification channels. Ask one of them to make this change.",
     );
   }
 

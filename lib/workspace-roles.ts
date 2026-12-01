@@ -41,7 +41,7 @@ export const WORKSPACE_ROLE_DETAILS: Record<
     role: "owner",
     label: "Owner",
     summary:
-      "Full control over workspace settings, admins, team members, external channels, and monitored competitors.",
+      "Controls everything: workspace settings, other people, notification channels, and tracked pages.",
   },
   admin: {
     role: "admin",
@@ -53,13 +53,13 @@ export const WORKSPACE_ROLE_DETAILS: Record<
     role: "member",
     label: "Member",
     summary:
-      "Can add, edit, pause, and resume competitors, monitored pages, and selector rules, plus manage personal email alerts.",
+      "Can add, edit, pause, and resume tracked sites, pages, and page sections, and manage their own email alerts.",
   },
   viewer: {
     role: "viewer",
     label: "Viewer",
     summary:
-      "Read-only access to workspace competitors, monitored pages, change history, and personal email notification preferences.",
+      "Can view tracked sites, pages, change history, and their own email settings.",
   },
 };
 

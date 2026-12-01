@@ -199,7 +199,7 @@ export function CookieConsentBanner() {
       <h2 id="cookie-consent-title">Morrow uses cookies</h2>
       <p>
         Essential cookies are needed for security and to keep you signed in.
-        Optional cookies help us improve the site.
+        Optional cookies let us measure how pages are used so we can improve them.
         Read our <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <div className={styles.actions}>
@@ -208,7 +208,7 @@ export function CookieConsentBanner() {
           className={styles.reject}
           onClick={() => void choose("rejected")}
         >
-          Reject
+          Reject optional cookies
         </button>
         <button
           type="button"

@@ -129,7 +129,7 @@ export function parseSelectorListJson(
       selectors: [],
       valid: false,
       error:
-        "Selector configuration is not valid JSON.",
+        "The saved page sections could not be read. Please choose the sections again.",
     };
   }
 

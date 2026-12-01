@@ -444,7 +444,7 @@ export default async function SnapshotHistory({
           {snapshots.length === 0 ? (
             <div className="rounded-2xl border border-border bg-card px-5 py-8 shadow-sm sm:px-6">
               <h3 className="text-base font-semibold text-foreground">
-                No snapshots yet
+                No saved copies yet
               </h3>
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">

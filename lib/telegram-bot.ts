@@ -482,7 +482,7 @@ export async function generateTelegramLinkCode(
 
   if (!sendChanges && !sendDigests) {
     throw new Error(
-      "Enable at least one delivery trigger (instant change alerts or scheduled digests) for this channel.",
+      "Turn on instant alerts, a regular summary, or both for this channel.",
     );
   }
 
@@ -744,7 +744,7 @@ export async function validateTelegramLinkCode(
       ok: false,
       reason: "invalid_code",
       message:
-        "Invalid temporary link ID. Please generate a temporary link ID in Morrow → Notifications and send it here.",
+        "That code was not recognized. Generate a new code in Morrow under Notifications and send it here.",
     };
   }
 
@@ -807,7 +807,7 @@ export async function validateTelegramLinkCode(
       ok: false,
       reason: "expired_code",
       message:
-        "This temporary link ID has expired (IDs are valid for 10 minutes). Please generate a new ID in Morrow → Notifications.",
+        "This code has expired. Codes last 10 minutes, so generate a new one in Morrow under Notifications.",
     };
   }
 
@@ -994,7 +994,7 @@ export async function validateTelegramLinkCode(
       return {
         ok: false,
         reason: "capacity_exceeded",
-        message: `This workspace has reached its ${entitlements.planName} plan limit of ${entitlements.limits.externalChannelsPerWorkspace} external notification channel${entitlements.limits.externalChannelsPerWorkspace === 1 ? "" : "s"}.`,
+        message: `This workspace has reached its ${entitlements.planName} plan limit of ${entitlements.limits.externalChannelsPerWorkspace} connected channels.`,
       };
     }
 
@@ -1431,7 +1431,7 @@ export async function resolveTelegramChatDestination(
       }
 
       throw new Error(
-        `Could not find a Telegram chat for @${normalizedUsername}. Please open the Morrow Telegram bot and tap Start first (or paste your numeric Chat ID).`,
+        `We could not find @${normalizedUsername}. Open the Morrow bot in Telegram, tap Start, then try again.`,
       );
     }
 
@@ -1662,12 +1662,12 @@ export function createTelegramWebhookHandler(
       if (botToken) {
         if (validation.ok) {
           const lines = [
-            `Telegram linked to Morrow (${validation.workspaceName})!`,
+            `Telegram is linked to Morrow (${validation.workspaceName}).`,
             "",
             `Channel: ${validation.channelName}`,
             `Telegram ID: ${validation.chatId}${validation.username ? ` (@${validation.username})` : ""}`,
             "",
-            "Your Telegram ID now appears in your Morrow delivery channels list. You can manage routing rules or revoke access anytime in Morrow → Notifications.",
+            "This chat now receives your Morrow alerts. You can change what it sends or remove it in Morrow under Notifications.",
           ];
           await sendTelegramBotPlainMessage({
             botToken,
@@ -1700,9 +1700,9 @@ export function createTelegramWebhookHandler(
     // 2. When the user starts the bot (`/start`), prompt them for their 10-minute temporary unique ID.
     if (result.isStartOrIdCommand && botToken) {
       const lines = [
-        "Welcome to Morrow!",
+        "Welcome to Morrow.",
         "",
-        "Please send your temporary unique ID (valid for 10 minutes) from Morrow → Notifications to link your Telegram account.",
+        "Send the code from Morrow under Notifications to link this chat. The code works for 10 minutes.",
       ];
 
       await sendTelegramBotPlainMessage({

@@ -55,7 +55,7 @@ const CHANGE_CATEGORIES = [
   "pricing",
   "product",
   "feature",
-  "positioning",
+  "brand message",
   "promotion",
   "policy",
   "navigation",
@@ -702,9 +702,7 @@ export default async function ChangeHistoryPage({
             </h1>
 
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-              Search and filter the changes
-              Morrow has recorded across your
-              monitored pages
+              Search and filter the changes Morrow recorded on the pages you watch.
             </p>
           </div>
         </header>

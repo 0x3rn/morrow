@@ -555,11 +555,11 @@ export default async function CompetitorsPage() {
         <header className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div>
             <h1 className="text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-              Competitors
+              Sites you watch
             </h1>
 
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-[15px]">
-              Add competitors, choose which pages to monitor, and manage their schedules and history.
+              Add a site, pick the pages to watch, and set how often to check them.
             </p>
           </div>
 
@@ -570,7 +570,7 @@ export default async function CompetitorsPage() {
 
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-                Enter the company name and domain. You can choose which pages to monitor after it’s added.
+                Enter a name and the website address. You can pick pages to watch after you add it.
               </p>
             </div>
 
@@ -581,7 +581,7 @@ export default async function CompetitorsPage() {
                 </div>
 
                 <p className="mt-1 text-sm leading-6 text-warning">
-                  This workspace has reached its limit of{" "}
+                  You have reached your limit of{" "}
                   {
                     usage.competitorLimit
                   }{" "}
@@ -618,7 +618,7 @@ export default async function CompetitorsPage() {
                     htmlFor="domain"
                     className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
-                    Domain
+                    Website address
                   </label>
 
                   <input
@@ -648,7 +648,7 @@ export default async function CompetitorsPage() {
             )}
           </div><aside className="workspace-capacity rounded-2xl border border-border bg-card p-5 shadow-sm">
             <div className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Workspace limits
+              Plan limits
             </div>
 
             <h2 className="mt-2 text-lg font-semibold text-foreground">
@@ -658,7 +658,7 @@ export default async function CompetitorsPage() {
             <div className="mt-6">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm font-medium text-foreground">
-                  Competitors
+                  Sites you watch
                 </span>
 
                 <span className="text-sm font-semibold text-foreground">
@@ -765,7 +765,7 @@ export default async function CompetitorsPage() {
         <section className="workspace-metrics mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <article className="rounded-2xl border border-border bg-card p-5 shadow-sm">
             <div className="workspace-metric-label">
-              Competitors
+              Sites you watch
             </div>
 
             <div className="workspace-metric-value">
@@ -816,7 +816,7 @@ export default async function CompetitorsPage() {
 
           <article className="rounded-2xl border border-border bg-card p-5 shadow-sm">
             <div className="workspace-metric-label">
-              Major changes
+              Big changes
             </div>
 
             <div
@@ -849,7 +849,7 @@ export default async function CompetitorsPage() {
               </h2>
 
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Open a competitor to manage its monitored pages and review recent changes.
+                Open a competitor to manage the pages you watch and see recent changes.
               </p>
             </div>
 
@@ -1158,7 +1158,7 @@ export default async function CompetitorsPage() {
                                       htmlFor={`domain-${competitor.id}`}
                                       className="mb-1.5 block text-xs font-medium text-muted-foreground"
                                     >
-                                      Domain
+                                      Website address
                                     </label>
 
                                     <input
@@ -1194,7 +1194,7 @@ export default async function CompetitorsPage() {
                                   </div>
 
                                   <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                                    This permanently removes the competitor and its monitored pages, captures, changes, and delivery history.
+                                    This permanently removes the competitor, its pages, saved copies, changes, and notification history.
                                   </p>
 
                                   {canDeleteMonitoringResources ? (

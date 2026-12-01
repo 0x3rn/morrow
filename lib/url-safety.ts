@@ -155,12 +155,12 @@ export function assertPublicUrl(raw: string, options: PublicUrlOptions = {}): UR
   try {
     url = new URL(raw.trim());
   } catch {
-    throw new UnsafeUrlError(`${label} must be a valid URL.`);
+    throw new UnsafeUrlError(`${label} must be a full web address, like https://example.com/pricing.`);
   }
   if (!protocols.includes(url.protocol as "http:" | "https:")) {
     throw new UnsafeUrlError(
       protocols.length === 1 && protocols[0] === "https:"
-        ? `${label} must use HTTPS.`
+        ? `${label} must start with https:// so the page loads securely.`
         : `${label} must use HTTP or HTTPS.`,
     );
   }
@@ -168,7 +168,7 @@ export function assertPublicUrl(raw: string, options: PublicUrlOptions = {}): UR
     throw new UnsafeUrlError(`${label} must not embed credentials in the URL.`);
   }
   if (!isPublicHostname(url.hostname)) {
-    throw new UnsafeUrlError(`${label} must point to a public website, not a private or internal address.`);
+    throw new UnsafeUrlError(`${label} points to a private or internal address. Use a public web address instead.`);
   }
   return url;
 }
@@ -251,7 +251,7 @@ export async function fetchPublicText(
       const location = response.headers.get("location");
       await response.body?.cancel();
       if (!location || hop === maxRedirects) {
-        throw new UnsafeUrlError("Too many redirects.");
+        throw new UnsafeUrlError("This address redirects too many times. Use the final page address instead.");
       }
       current = assertPublicUrl(new URL(location, current).toString(), { protocols, label: "Redirect URL" });
       continue;
@@ -282,5 +282,5 @@ export async function fetchPublicText(
     }
     return { ok: response.ok, status: response.status, url: current.toString(), text };
   }
-  throw new UnsafeUrlError("Too many redirects.");
+  throw new UnsafeUrlError("This address redirects too many times. Use the final page address instead.");
 }

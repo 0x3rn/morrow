@@ -52,7 +52,7 @@ export const useWorkspaceFeedback = () => useContext(FeedbackContext);
 const ActionPendingContext = createContext(false);
 
 export function WorkspaceSubmitButton({
-  pendingLabel = "Switching…",
+  pendingLabel = "Saving…",
   children,
   disabled,
   className,

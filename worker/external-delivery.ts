@@ -513,7 +513,7 @@ export function buildSlackPayload(
 
     const sectionLines = [
       `*${escapeSlackMrkdwn(change.competitor.name)}* (${escapeSlackMrkdwn(change.competitor.domain)})`,
-      `*Category:* ${escapeSlackMrkdwn(categoryLabel)} • *Significance:* ${escapeSlackMrkdwn(significanceLabel)}`,
+      `*What changed:* ${escapeSlackMrkdwn(categoryLabel)} • *How big:* ${escapeSlackMrkdwn(significanceLabel)}`,
       "",
       escapeSlackMrkdwn(change.summary),
     ];
@@ -570,7 +570,7 @@ export function buildSlackPayload(
   const { digest } = event;
   const periodLabel = capitalize(digest.period);
   const headerText = truncateText(
-    `Morrow ${periodLabel} Digest (${digest.totals.changes} ${digest.totals.changes === 1 ? "change" : "changes"})`,
+    `Morrow ${periodLabel} update (${digest.totals.changes} ${digest.totals.changes === 1 ? "change" : "changes"})`,
     MAX_SLACK_HEADER_CHARS,
   );
   const fallbackText = `${headerText} — ${digest.totals.major} major, ${digest.totals.moderate} moderate, ${digest.totals.minor} minor`;
@@ -583,20 +583,20 @@ export function buildSlackPayload(
     );
 
   const summaryLines = [
-    `*Window:* ${escapeSlackMrkdwn(digest.windowStart)} → ${escapeSlackMrkdwn(digest.windowEnd)}`,
-    `*Totals:* ${digest.totals.changes} total (${digest.totals.major} major, ${digest.totals.moderate} moderate, ${digest.totals.minor} minor)`,
+    `*When:* ${escapeSlackMrkdwn(digest.windowStart)} to ${escapeSlackMrkdwn(digest.windowEnd)}`,
+    `*Changes:* ${digest.totals.changes} total`,
   ];
 
   if (topCompetitors.length > 0) {
     summaryLines.push(
       "",
-      "*Active competitors:*",
+      "*Pages with changes:*",
       ...topCompetitors,
     );
   } else {
     summaryLines.push(
       "",
-      "No meaningful competitor changes were recorded in this reporting window.",
+      "No changes were recorded in this period.",
     );
   }
 
@@ -650,7 +650,7 @@ export function buildTelegramMessage(
     const categoryLabel = capitalize(change.category);
 
     const lines = [
-      `Morrow competitor alert (${significanceLabel})`,
+      `Morrow page alert (${significanceLabel})`,
       `${change.competitor.name} (${change.competitor.domain})`,
       `Category: ${categoryLabel} • Significance: ${significanceLabel}`,
       "",
@@ -686,7 +686,7 @@ export function buildTelegramMessage(
   ];
 
   if (digest.competitors.length > 0) {
-    lines.push("", "Active competitors:");
+    lines.push("", "Pages with changes:");
     for (const group of digest.competitors.slice(0, 5)) {
       lines.push(
         `- ${group.competitor.name}: ${group.changeCount} (${group.majorChangeCount} major, ${group.moderateChangeCount} moderate, ${group.minorChangeCount} minor)`,
@@ -695,7 +695,7 @@ export function buildTelegramMessage(
   } else {
     lines.push(
       "",
-      "No meaningful competitor changes were recorded in this reporting window.",
+      "No changes were recorded in this period.",
     );
   }
 

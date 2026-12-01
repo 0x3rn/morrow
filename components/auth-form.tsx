@@ -179,7 +179,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </button>
         <div className={styles.verificationActions}>
           <button className={styles.textButton} type="button" onClick={resendCode} disabled={isLoading || resendSeconds > 0}>
-            {resendSeconds > 0 ? `Resend code in ${resendSeconds}s` : "Resend code"}
+            {resendSeconds > 0 ? `Resend code in ${resendSeconds} seconds` : "Resend code"}
           </button>
           <button className={styles.textButton} type="button" onClick={restart} disabled={isLoading}>Go back</button>
         </div>

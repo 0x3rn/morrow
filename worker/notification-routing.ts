@@ -753,7 +753,7 @@ export function maskExternalChannelConfigSummary(
   configJson: string,
 ): MaskedExternalChannelConfig {
   const empty: MaskedExternalChannelConfig = {
-    summary: "Invalid configuration",
+    summary: "This channel's settings could not be read.",
     webhookUrl: "",
     chatId: "",
     messageThreadId: "",
@@ -784,7 +784,7 @@ export function maskExternalChannelConfigSummary(
     return {
       ...empty,
       summary: webhookUrl
-        ? `Slack incoming webhook (${maskUrlPath(webhookUrl)})`
+        ? `Slack channel (${maskUrlPath(webhookUrl)})`
         : "Slack webhook",
       hasSecret: Boolean(webhookUrl),
     };
@@ -852,8 +852,8 @@ export function maskExternalChannelConfigSummary(
     return {
       ...empty,
       summary: webhookUrl
-        ? `Signed webhook (${webhookUrl})`
-        : "Signed webhook",
+        ? `Custom endpoint (${webhookUrl})`
+        : "Custom endpoint",
       webhookUrl,
       customHeadersJson,
       hasSecret,

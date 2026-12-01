@@ -842,9 +842,9 @@ export default async function CompetitorPage({
                 </div>
               </div>
             </div></div><dl className="workspace-profile-overview">
-    <div><dt>Monitoring status</dt><dd>{competitor.status === "active" ? "Monitoring active" : "Monitoring paused"}</dd></div>
+    <div><dt>Status</dt><dd>{competitor.status === "active" ? "Monitoring active" : "Monitoring paused"}</dd></div>
     <div><dt>Active pages</dt><dd>{metrics.activePages} / {metrics.monitoredPages}</dd></div>
-    <div><dt>Healthy pages</dt><dd>{healthyPages} / {metrics.monitoredPages}</dd></div>
+    <div><dt>Pages loading normally</dt><dd>{healthyPages} / {metrics.monitoredPages}</dd></div>
     <div><dt>Next scheduled check</dt><dd>{nextScheduledPage ? formatDateTime(nextScheduledPage.next_check_at) : "Not scheduled"}</dd></div>
     <div><dt>Detected changes</dt><dd>{metrics.changes}<span className="workspace-meta"> recorded</span></dd></div>
     <div><dt>Major changes</dt><dd>{metrics.majorChanges}<span className="workspace-meta"> recorded as major</span></dd></div>
@@ -898,7 +898,7 @@ export default async function CompetitorPage({
                     htmlFor="label"
                     className="mb-1.5 block text-xs font-medium text-muted-foreground"
                   >
-                    Label
+                    Name
                   </label>
 
                   <input
@@ -921,7 +921,7 @@ export default async function CompetitorPage({
           {monitoredPages.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-10 text-center">
               <div className="text-sm font-semibold text-foreground">
-                No monitored pages
+                No pages yet
               </div>
 
               <p className="mt-1 text-sm text-muted-foreground">
@@ -984,7 +984,7 @@ export default async function CompetitorPage({
                           )}
 
                           {page.latest_captured_at
-                            ? ` · Captured ${formatCompactDateTime(
+                            ? ` · Saved ${formatCompactDateTime(
                                 page.latest_captured_at
                               )}`
                             : ""}
@@ -1063,7 +1063,7 @@ export default async function CompetitorPage({
                             page.id
                           ) ?? []
                         ).join(", ")}{" "}
-                        was not found on the latest capture. Open{" "}
+                        was not found in the latest copy of the page. Open{" "}
                         <strong>
                           Manage
                         </strong>{" "}
@@ -1082,7 +1082,7 @@ export default async function CompetitorPage({
                           ? "Last check succeeded."
                           : page.latest_http_status !==
                               null
-                            ? "Last check returned an error."
+                            ? "The last check failed."
                             : "No checks have completed yet."}
                       </div>
 
@@ -1158,7 +1158,7 @@ export default async function CompetitorPage({
                                   htmlFor={`label-${page.id}`}
                                   className="mb-1.5 block text-xs font-medium text-muted-foreground"
                                 >
-                                  Label
+                                  Name
                                 </label>
 
                                 <input
@@ -1348,7 +1348,7 @@ export default async function CompetitorPage({
     ) : (
       <div className="workspace-panel-section space-y-2">
         <h4 className="text-sm font-semibold text-foreground">
-          Monitoring scope (CSS selectors)
+          Parts of the page to watch
         </h4>
         <p className="text-xs leading-5 text-muted-foreground">
           Section-level CSS selector filtering is included on{" "}
@@ -1417,7 +1417,7 @@ export default async function CompetitorPage({
             <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-text">
-                  Activity
+                  Latest changes
                 </div>
 
                 <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-foreground">
@@ -1432,7 +1432,7 @@ export default async function CompetitorPage({
 
               <div className="flex flex-wrap items-center gap-3">
                 <div className="text-xs text-muted-foreground">
-                  Showing {recentChanges.length}
+                  Showing the most recent {recentChanges.length}
                 </div>
 
                 <Link
@@ -1451,9 +1451,7 @@ export default async function CompetitorPage({
                 </h3>
 
                 <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-                  Changes Morrow records will
-                  appear here after a monitored
-                  page changes.
+                  Changes will appear here after a page you watch changes.
                 </p>
               </div>
             ) : (

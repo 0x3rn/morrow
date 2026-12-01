@@ -12,7 +12,7 @@ export default function DashboardError({
 }) {
   const message = toUserFacingErrorMessage(
     error,
-    "We couldn't load this workspace view right now. Please try again.",
+    "We couldn't load this page right now. Please try again.",
   );
 
   return (
@@ -41,7 +41,7 @@ export default function DashboardError({
               prefetch={false}
               className="workspace-panel-trigger workspace-panel-secondary"
             >
-              Return to overview
+              Go to dashboard
             </Link>
           </div>
         </div>

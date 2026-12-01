@@ -6,7 +6,7 @@ import { BrandLogo } from "./brand-logo";
 import { MobileMenu } from "./mobile-menu";
 
 const navigation = [
-  { href: "#product", label: "Product" },
+  { href: "#product", label: "What it does" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#use-cases", label: "Use cases" },
   { href: "#faq", label: "FAQ" },

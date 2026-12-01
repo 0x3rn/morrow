@@ -227,7 +227,7 @@ export default async function BillingPage() {
             </h1>
 
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-[15px]">
-              Manage your subscription plan, billing cycle, and account entitlements.
+              Manage your plan, how you pay, and what you can use.
             </p>
           </div>
         </header>
@@ -242,14 +242,14 @@ export default async function BillingPage() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {entitlements.effectivePlanId === "scale"
                     ? "Plan changes take effect immediately. You are on the highest tier with maximum workspace, competitor, and monitoring allowances."
-                    : "Plan changes take effect immediately. Upgrading unlocks additional workspaces, higher monitoring limits, faster check intervals, and extended history retention."}
+                    : "Plan changes start right away. A higher plan adds more workspaces and pages, more frequent checks, and longer history."}
                 </p>
               </div>
             </div>
 
             {!canManageBilling ? (
               <div className="mt-4 rounded-xl border border-border bg-muted px-4 py-3 text-xs text-muted-foreground">
-                Only the account <strong>Owner</strong> can upgrade, downgrade, or modify subscription billing intervals.
+                Only the account <strong>Owner</strong> can change the plan. Ask them to do it.
               </div>
             ) : null}
 
@@ -412,7 +412,7 @@ export default async function BillingPage() {
                         </dd>
                       </div>
                       <div>
-                        <dt>Team seats</dt>
+                        <dt>People</dt>
                         <dd>
                           <strong>
                             {plan.limits.teamMembersPerWorkspace === 1
@@ -710,7 +710,7 @@ export default async function BillingPage() {
 
                 <div>
                   <dt>
-                    Per-competitor page density
+                    Most pages on one site
                     <span className="workspace-meta">
                       Highest number of monitored pages on any single competitor
                     </span>
@@ -736,7 +736,7 @@ export default async function BillingPage() {
 
                 <div>
                   <dt>
-                    Team seats
+                    People
                     <span className="workspace-meta">
                       {usage.activeMembers} active member(s) +{" "}
                       {usage.pendingInvitations} pending invitation(s)
@@ -899,7 +899,7 @@ export default async function BillingPage() {
                           pendingLabel="Canceling…"
                           className="workspace-panel-trigger workspace-panel-secondary"
                         >
-                          Cancel at period end
+                          Cancel when the current period ends
                         </WorkspaceSubmitButton>
                       </WorkspaceActionForm>
                     )

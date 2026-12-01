@@ -82,7 +82,7 @@ export function createAccountSettings(env: MorrowAuthEnv, auth: Auth, fetcher: t
         if (!result.meta.changes) throw new AccountError(401, "Please log in again.");
         return respond({ user: { name, email }, message: "Name updated." });
       }
-      if (!credential) throw new AccountError(400, "This account does not have a password to change.");
+      if (!credential) throw new AccountError(400, "This account signs in without a password, so there is nothing to change.");
       if (body.action === "request-code") {
         const purpose = body.purpose;
         if (purpose !== "email" && purpose !== "password") throw new AccountError(400, "Choose an email or password change.");

@@ -522,9 +522,7 @@ function buildFallbackSummary(
     );
 
   if (previous && current) {
-    return `${capitalize(
-      category
-    )} information changed from "${previous}" to "${current}".`;
+    return `This changed from "${previous}" to "${current}".`;
   }
 
   if (current) {
@@ -537,9 +535,7 @@ function buildFallbackSummary(
     )} information was removed: "${previous}".`;
   }
 
-  return `${capitalize(
-    category
-  )} content changed.`;
+  return `Something on this page changed.`;
 }
 
 function capitalize(

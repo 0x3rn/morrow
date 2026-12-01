@@ -382,7 +382,7 @@ export async function switchActiveWorkspace(
 
   if (!membership) {
     throw new Error(
-      "Workspace not found or access denied.",
+      "We couldn't find that workspace, or you don't have access to it. Refresh the page, or ask an owner to check your access.",
     );
   }
 
@@ -552,7 +552,7 @@ export async function updateWorkspaceName(
 
   if (!membership) {
     throw new Error(
-      "Workspace not found or access denied.",
+      "We couldn't find that workspace, or you don't have access to it. Refresh the page, or ask an owner to check your access.",
     );
   }
 
@@ -613,7 +613,7 @@ export async function inviteOrAddWorkspaceMember(
 
   if (!actor) {
     throw new Error(
-      "Workspace not found or access denied.",
+      "We couldn't find that workspace, or you don't have access to it. Refresh the page, or ask an owner to check your access.",
     );
   }
 
@@ -638,7 +638,7 @@ export async function inviteOrAddWorkspaceMember(
     throw new Error(
       actor.role === "admin"
         ? "Workspace Admins can only invite Member or Viewer roles. Ask a workspace Owner to grant Admin access."
-        : "Cannot invite a member with that role.",
+        : "You can't invite someone with that role. Choose Member or Viewer, or ask an owner to send the invite.",
     );
   }
 
@@ -1230,7 +1230,7 @@ export async function updateWorkspaceMemberRole(
 
   if (!actor) {
     throw new Error(
-      "Workspace not found or access denied.",
+      "We couldn't find that workspace, or you don't have access to it. Refresh the page, or ask an owner to check your access.",
     );
   }
 
@@ -1293,7 +1293,7 @@ export async function updateWorkspaceMemberRole(
       );
     if (ownerCount <= 1) {
       throw new Error(
-        "Each workspace must keep at least one Owner. Promote another member to Owner first.",
+        "Every workspace needs at least one owner. Promote another member to Owner first.",
       );
     }
   }
@@ -1345,7 +1345,7 @@ export async function removeWorkspaceMember(
 
   if (!actor) {
     throw new Error(
-      "Workspace not found or access denied.",
+      "We couldn't find that workspace, or you don't have access to it. Refresh the page, or ask an owner to check your access.",
     );
   }
 
@@ -1387,7 +1387,7 @@ export async function removeWorkspaceMember(
       throw new Error(
         isSelf
           ? "You are the only Owner of this workspace. Promote another member to Owner before leaving."
-          : "Each workspace must keep at least one Owner.",
+          : "Every workspace needs at least one owner. Make someone else an owner before you leave.",
       );
     }
   }

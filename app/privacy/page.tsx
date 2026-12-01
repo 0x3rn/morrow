@@ -6,18 +6,18 @@ import styles from "@/components/legal/legal.module.css";
 export const metadata: Metadata = {
   title: "Privacy Policy — Morrow",
   description:
-    "Data protection policy and comprehensive retention schedule for Morrow (morrow.corstack.dev), detailing personal data handling, processing roles, and sub-processors.",
+    "How Morrow handles your personal data, what we keep, and how long we keep it.",
 };
 
 const TOC: TocItem[] = [
   { id: "roles-scope", label: "1. Scope & Data Processing Roles" },
-  { id: "data-categories", label: "2. Categories of Processed Data" },
+  { id: "data-categories", label: "2. What data we collect" },
   { id: "purposes-legal-bases", label: "3. Purposes & Legal Bases for Processing" },
-  { id: "subprocessors", label: "4. Infrastructure & Sub-processors" },
-  { id: "retention-schedule", label: "5. Comprehensive Data Retention Schedule" },
+  { id: "subprocessors", label: "4. Services we use to run Morrow" },
+  { id: "retention-schedule", label: "5. How long we keep data" },
   { id: "data-subject-rights", label: "6. Data Subject Rights & Procedures" },
   { id: "cookies-storage", label: "7. Cookies & Session Storage" },
-  { id: "security-measures", label: "8. Technical & Security Architecture" },
+  { id: "security-measures", label: "8. How we protect your data" },
   { id: "international-transfers", label: "9. International Data Transfers" },
   { id: "policy-updates", label: "10. Policy Amendments" },
   { id: "contact-dpo", label: "11. Data Protection Contact" },
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      subtitle="This Privacy Policy describes the processing, storage, and retention lifecycle of personal data within the Morrow platform operated at morrow.corstack.dev."
+      subtitle="This policy explains what personal data Morrow collects, how we use it, and how long we keep it."
       lastUpdated="October 16, 2026"
       activeSlug="privacy"
       toc={TOC}
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="data-categories" className={styles.section}>
-        <h2>2. Categories of Processed Data</h2>
+        <h2>2. What data we collect</h2>
         <p className={styles.bodyText}>
           We process personal and operational data across the following defined categories:
         </p>
@@ -164,9 +164,9 @@ export default function PrivacyPage() {
       </section>
 
       <section id="retention-schedule" className={styles.section}>
-        <h2>5. Comprehensive Data Retention Schedule</h2>
+        <h2>5. How long we keep data</h2>
         <p className={styles.bodyText}>
-          We adhere to strict data minimization principles. Data is retained only for the duration
+          We only keep the data we need. Data is retained only for the duration
           necessary to fulfill contractual monitoring services or statutory obligations:
         </p>
         <div className={styles.tableWrap} role="region" aria-label="Data retention" tabIndex={0}>
@@ -345,8 +345,7 @@ export default function PrivacyPage() {
             assets stored in Cloudflare R2 are encrypted at rest utilizing AES-256 standards.
           </li>
           <li>
-            <strong>Tenant Isolation:</strong> Customer Workspace data is isolated via relational
-            keys; cross-tenant queries are blocked at the application and query layers.
+            <strong>Tenant Isolation:</strong> Your data is kept separate from other customers&apos; data. Queries that would cross accounts are blocked.
           </li>
           <li>
             <strong>Access Restrictions:</strong> Infrastructure access is restricted to authorized

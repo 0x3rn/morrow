@@ -224,7 +224,7 @@ export async function saveUserCookieConsent(
 
   const record = await getUserCookieConsent(db, input.userId);
   if (!record) {
-    throw new Error("Cookie consent could not be saved.");
+    throw new Error("We couldn't save your cookie choice. Try again.");
   }
   return { record, applied };
 }

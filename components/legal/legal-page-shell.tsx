@@ -70,7 +70,7 @@ export function LegalPageShell({
 
       <header className={styles.banner}>
         <div className={styles.container}>
-          <p className={styles.eyebrow}>Compliance &amp; Contracts · morrow.corstack.dev</p>
+          <p className={styles.eyebrow}>Terms, privacy and refunds · morrow.corstack.dev</p>
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.description}>{subtitle}</p>
 
@@ -127,7 +127,7 @@ export function LegalPageShell({
               <h3>Support &amp; Legal Notices</h3>
               <p>
                 For technical support, contract questions, data protection requests, or billing
-                inquiries regarding Morrow, contact us directly at our unified support address:
+                For help with support, contracts, data protection or billing, email us.
               </p>
               <div className={styles.contactDetails}>
                 <div>

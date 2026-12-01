@@ -152,7 +152,7 @@ export function MobilePlanSelector({
               <div
                 className="billing-plan-tabs"
                 role="tablist"
-                aria-label="Available subscription tiers"
+                aria-label="Choose a plan"
               >
                 {plans.map((plan, index) => (
                   <button

@@ -426,7 +426,7 @@ export default async function ChangeDetailPage({
         <section className="mt-8">
           <div className="mb-5">
             <h2 className="text-xl font-semibold">
-              Visual comparison
+              Screenshots
             </h2>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               Captured page before and after
@@ -438,7 +438,7 @@ export default async function ChangeDetailPage({
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4 sm:px-5">
                 <div>
                   <h3 className="font-semibold text-foreground">
-                    Previous capture
+                    Before
                   </h3>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {formatDateTime(
@@ -453,14 +453,14 @@ export default async function ChangeDetailPage({
                     rel="noreferrer"
                     className="inline-flex min-h-9 items-center rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
                   >
-                    Open full capture
+                    Open full image
                   </a>
                 ) : null}
               </div>
               {previousScreenshotUrl ? (
                 <CaptureImage
                   src={previousScreenshotUrl}
-                  alt={`Previous capture of ${
+                  alt={`Before the change: ${
                     change.monitored_page_label ||
                     change.monitored_page_url
                   }`}
@@ -491,7 +491,7 @@ export default async function ChangeDetailPage({
                     rel="noreferrer"
                     className="inline-flex min-h-9 items-center rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted"
                   >
-                    Open full capture
+                    Open full image
                   </a>
                 ) : null}
               </div>
@@ -514,7 +514,7 @@ export default async function ChangeDetailPage({
         </section>
 
         <details className="workspace-source-captures workspace-secondary-disclosure"><summary><h2 className="text-xl font-semibold">
-              Source captures
+              Page versions used
             </h2></summary><p className="mt-1 text-sm leading-6 text-muted-foreground">
               Capture details for the page
               versions used to record this
@@ -522,7 +522,7 @@ export default async function ChangeDetailPage({
             </p><div className="grid gap-5 lg:grid-cols-2">
             <article className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
               <h3 className="font-semibold text-foreground">
-                Previous capture
+                Before
               </h3>
 
               {change.previous_snapshot_id ? (

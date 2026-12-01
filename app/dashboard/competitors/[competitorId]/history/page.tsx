@@ -373,7 +373,7 @@ export default async function CompetitorHistoryPage({
 
           <div className="border-t border-border px-5 py-5 sm:px-7">
             <div className="text-xs font-medium text-muted-foreground">
-              Recorded changes ({retentionWindow.entitlements.planName} · {retentionWindow.retentionDays}-day retention)
+              Changes saved ({retentionWindow.entitlements.planName} · {retentionWindow.retentionDays}-day retention)
             </div>
 
             <div className="workspace-metric-value">
@@ -415,9 +415,7 @@ export default async function CompetitorHistoryPage({
               </h3>
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-                No meaningful changes have
-                been detected for this
-                competitor yet.
+                No changes have been found for this competitor yet.
               </p>
             </div>
           ) : (

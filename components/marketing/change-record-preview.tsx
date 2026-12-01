@@ -4,7 +4,7 @@ export function ChangeRecordPreview() {
   return (
     <section className={styles.recordSection} id="change-record">
       <div className={`${styles.container} ${styles.recordGrid}`}>
-        <div className={styles.recordCopy}><p className={styles.sectionLabel}>A change record</p><h2>The summary is only the starting point.</h2><p>Morrow keeps the old text, the new text and the source capture together so you can verify the change.</p></div>
+        <div className={styles.recordCopy}><p className={styles.sectionLabel}>One recorded change</p><h2>See the summary, the old and new text, and the saved page.</h2><p>Morrow saves the old text, the new text and the page itself in one place.</p></div>
         <article className={styles.recordPreview} aria-label="Illustrative change record">
           <div className={styles.recordMeta}><span>Pricing</span><strong>Major</strong><time>16 Sept, 20:43</time></div>
           <h3>Enterprise pricing replaced the starter offer.</h3>

@@ -142,7 +142,7 @@ function buildInitialSectionItems(
         selector
       )
         ? "This section was not found in the latest page capture. Scan the page again in case it was removed or renamed."
-        : "Saved section selector. Click 'Scan page for sections to monitor' or 'Test selectors' to refresh.",
+        : "Saved section selector. Click 'Scan the page for sections to watch' or 'Test these sections' to refresh.",
     })
   );
 }
@@ -622,7 +622,7 @@ export function MonitoringScopeForm({
 
   return (
     <WorkspaceActionForm
-      successMessage="Monitoring scope saved."
+      successMessage="Parts of the page to watch saved."
       action={
         updateMonitoredPageMonitoringScope
       }
@@ -661,15 +661,11 @@ export function MonitoringScopeForm({
       <div className="workspace-scope-header flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div className="min-w-0 flex-1">
           <h4 className="text-sm font-semibold text-foreground">
-            Monitoring scope
+            Parts of the page to watch
           </h4>
 
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            Choose whether Morrow
-            monitors the whole page
-            or scans the page so you
-            can tick specific
-            sections to monitor.
+            Choose whether Morrow checks the whole page or only the parts you pick.
           </p>
         </div>
 
@@ -687,8 +683,7 @@ export function MonitoringScopeForm({
           className="mt-4 rounded-xl border border-warning-border bg-warning-bg p-3.5"
         >
           <p className="text-xs font-semibold text-warning">
-            Monitored section no
-            longer found on page
+            A section you watch is gone from the page
           </p>
           <p className="mt-1 text-xs leading-5 text-warning">
             {missingSelectedSelectors.length ===
@@ -711,7 +706,7 @@ export function MonitoringScopeForm({
         <div
           className="workspace-choice-grid"
           role="radiogroup"
-          aria-label="Monitoring scope mode"
+          aria-label="Parts of the page to watch mode"
         >
           <label className="workspace-choice-option">
             <input
@@ -790,7 +785,7 @@ export function MonitoringScopeForm({
           >
             {isScanPending
               ? "Scanning page for sections…"
-              : "Scan page for sections to monitor"}
+              : "Scan the page for sections to watch"}
           </button>
         </div>
       </div>
@@ -862,8 +857,7 @@ export function MonitoringScopeForm({
                 {scanState?.ok &&
                 scanState.capturedAt ? (
                   <p className="text-xs text-muted-foreground">
-                    Scanned from
-                    capture on{" "}
+                    Scanned from the copy saved on{" "}
                     {formatCapturedAt(
                       scanState.capturedAt
                     )}
@@ -1016,8 +1010,7 @@ export function MonitoringScopeForm({
             <div>
               <div>
                 <p className="text-sm font-medium text-foreground">
-                  Selector test
-                  results
+                  Test results
                 </p>
 
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -1097,14 +1090,14 @@ export function MonitoringScopeForm({
           >
             {isPreviewPending
               ? "Testing…"
-              : "Test selectors"}
+              : "Test these sections"}
           </button>
 
           <button
             type="submit"
             className="workspace-primary"
           >
-            Save monitoring scope
+            Save sections
           </button>
         </div>
       </div>

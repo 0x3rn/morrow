@@ -139,7 +139,7 @@ export function WorkspaceSwitcher({
 
         <form onSubmit={handleSubmit} className="workspace-switcher-dialog-body">
           <p className="workspace-meta">
-            Select which workspace you want to view and manage.
+            Choose the workspace you want to open.
           </p>
 
           <div className="workspace-switcher-options" role="radiogroup" aria-labelledby={titleId}>

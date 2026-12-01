@@ -6,13 +6,13 @@ import styles from "@/components/legal/legal.module.css";
 export const metadata: Metadata = {
   title: "Refund & Cancellation Policy — Morrow",
   description:
-    "Refund and Cancellation Policy for Morrow at morrow.corstack.dev. Outlines criteria for unresolvable technical issues, self-serve cancellations, and renewal terms.",
+    "How to cancel a Morrow subscription and when we can refund a payment.",
 };
 
 const TOC: TocItem[] = [
-  { id: "evaluation-sufficiency", label: "1. Free Tier Evaluation Sufficiency" },
+  { id: "evaluation-sufficiency", label: "1. Try the Free plan first" },
   { id: "non-refundable-scope", label: "2. Non-Refundable Circumstances" },
-  { id: "unresolvable-failure", label: "3. Refund Eligibility (Unresolvable Technical Issues)" },
+  { id: "unresolvable-failure", label: "3. When we refund a payment" },
   { id: "billing-errors", label: "4. System Billing Errors & Duplicate Charges" },
   { id: "cancellation-terms", label: "5. Self-Serve Subscription Cancellation" },
   { id: "automatic-renewals", label: "6. Automatic Renewals & Notice" },
@@ -25,13 +25,13 @@ export default function RefundPolicyPage() {
   return (
     <LegalPageShell
       title="Refund &amp; Cancellation Policy"
-      subtitle="This policy governs commercial subscription terms, self-serve cancellation mechanisms, and refund conditions for the Morrow platform at morrow.corstack.dev."
+      subtitle="This policy explains how Morrow subscriptions renew, how to cancel, and when a refund is possible."
       lastUpdated="October 16, 2026"
       activeSlug="refund"
       toc={TOC}
     >
       <section id="evaluation-sufficiency" className={styles.section}>
-        <h2>1. Free Tier Evaluation Sufficiency</h2>
+        <h2>1. Try the Free plan first</h2>
         <p className={styles.bodyText}>
           Morrow provides a permanently available Free tier to all registered accounts. The Free
           tier grants complete access to our core crawler engine, enabling any prospective subscriber
@@ -42,7 +42,7 @@ export default function RefundPolicyPage() {
         <p className={styles.bodyText}>
           Because the Free tier operates on identical headless rendering workers and difference
           calculation pipelines as paid plans, Customers are expected to utilize the Free tier to
-          evaluate crawler compatibility, DOM extraction fidelity, and visual snapshot quality on
+          check that Morrow can read their pages and that the saved copy looks right on
           their specific target websites before purchasing a paid subscription.
         </p>
       </section>
@@ -82,7 +82,7 @@ export default function RefundPolicyPage() {
       </section>
 
       <section id="unresolvable-failure" className={styles.section}>
-        <h2>3. Refund Eligibility (Unresolvable Technical Issues)</h2>
+        <h2>3. When we refund a payment</h2>
         <p className={styles.bodyText}>
           A refund of the most recent subscription charge will only be evaluated and granted if the
           Customer encounters verified, unresolvable technical defects within the Morrow platform.

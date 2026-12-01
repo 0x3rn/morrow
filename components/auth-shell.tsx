@@ -20,9 +20,9 @@ export function AuthShell({ children, mode }: AuthShellProps) {
         </Link>
 
         <div className={styles.brandCopy}>
-          <p className={styles.eyebrow}>COMPETITOR WEBSITE MONITORING</p>
+          <p className={styles.eyebrow}>PAGE CHANGE MONITORING</p>
           <h2>
-            Monitor the competitor pages
+            Watch the pages
             <br />
             <em>you care about.</em>
           </h2>
@@ -63,7 +63,7 @@ export function AuthShell({ children, mode }: AuthShellProps) {
             <p>
               {isLogin
                 ? "Open your workspace and continue monitoring."
-                : "Set up your workspace and add your first competitor."}
+                : "Set up your workspace and add the first page you want to watch."}
             </p>
           </header>
 

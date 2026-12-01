@@ -102,7 +102,7 @@ export const BILLING_PLAN_CATALOG: Record<
     id: "free",
     name: "Free",
     tagline:
-      "Baseline competitor monitoring for non-subscribing users exploring Morrow.",
+      "Basic page checks for people trying Morrow before paying.",
     tierRank: 1,
     monthlyPriceUsd: 0,
     annualMonthlyPriceUsd: 0,
@@ -125,10 +125,10 @@ export const BILLING_PLAN_CATALOG: Record<
       priorityQueue: false,
     },
     highlights: [
-      "1 workspace and 1 seat (owner only)",
+      "1 workspace with 1 member (just you)",
       "1 competitor and up to 3 monitored pages",
       "Checks every 24 hours with 7-day retention",
-      "Visual screenshot diffs and instant email alerts",
+      "Before-and-after screenshots and instant email alerts",
     ],
   },
   personal: {
@@ -193,7 +193,7 @@ export const BILLING_PLAN_CATALOG: Record<
     highlights: [
       "Up to 5 workspaces and 5 team seats per workspace",
       "Up to 10 competitors and 50 monitored pages (max 10/competitor)",
-      "Checks every 6 hours, CSS section selectors, and 30-day retention",
+      "Checks every 6 hours, can watch part of a page, and keeps 30 days of history",
       "Up to 3 external channels plus daily & weekly digests",
     ],
   },
@@ -201,7 +201,7 @@ export const BILLING_PLAN_CATALOG: Record<
     id: "growth",
     name: "Growth",
     tagline:
-      "High-frequency monitoring and deeper historical retention for scaling GTM and PMM teams.",
+      "Frequent checks and longer history for teams that watch many pages.",
     tierRank: 4,
     monthlyPriceUsd: 49,
     annualMonthlyPriceUsd: 39,
@@ -226,7 +226,7 @@ export const BILLING_PLAN_CATALOG: Record<
     highlights: [
       "Up to 25 workspaces and 15 team seats per workspace",
       "Up to 25 competitors and 150 monitored pages (max 25/competitor)",
-      "Hourly monitoring unlocked (60-minute interval) and 90-day retention",
+      "Checks every hour and keeps 90 days of history.",
       "Up to 10 external notification channels",
     ],
   },
@@ -234,7 +234,7 @@ export const BILLING_PLAN_CATALOG: Record<
     id: "scale",
     name: "Scale",
     tagline:
-      "Full-market coverage, 1-year intelligence archive, and priority capture capacity for multi-product orgs.",
+      "The widest coverage, a year of history, and priority checks for teams with several products.",
     tierRank: 5,
     monthlyPriceUsd: 99,
     annualMonthlyPriceUsd: 79,
@@ -259,7 +259,7 @@ export const BILLING_PLAN_CATALOG: Record<
     highlights: [
       "Up to 50 workspaces and 50 team seats per workspace",
       "Up to 100 competitors and 500 monitored pages (max 50/competitor)",
-      "Hourly monitoring with priority queue and 365-day retention archive",
+      "Checks every hour, runs before other plans, and keeps a full year of history.",
       "Up to 25 external notification channels",
     ],
   },

@@ -2,11 +2,11 @@ import Link from "next/link";
 
 import styles from "@/app/page.module.css";
 
-const proofPoints = ["Rendered captures", "Selected-section monitoring", "Noise filtering", "Change history"];
+const proofPoints = ["Saved page copies", "Check part of a page", "Skip parts that change all the time", "Change history"];
 const signals = [
   { category: "PRICING", time: "12 min ago", title: "Annual plan pricing changed", detail: "Starter plan moved from $49 to $79 per month.", tone: "coral" },
   { category: "PRODUCT", time: "46 min ago", title: "Enterprise permissions added", detail: "Three new controls appeared on the feature page.", tone: "coral" },
-  { category: "POSITIONING", time: "2 hr ago", title: "Homepage audience changed", detail: "Messaging shifted from small teams to larger organizations.", tone: "lime" },
+  { category: "POSITIONING", time: "2 hr ago", title: "Homepage audience changed", detail: "The page now talks about larger organizations instead of small teams.", tone: "lime" },
 ] as const;
 
 export function Hero() {
@@ -15,9 +15,9 @@ export function Hero() {
       <div className={styles.container}>
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Competitor website monitoring</p>
-            <h1>Know when a competitor page changes and what changed.</h1>
-            <p className={styles.heroDescription}>Morrow checks the pages you choose on a schedule, ignores the regions you exclude, and keeps the evidence behind each recorded change.</p>
+            <p className={styles.eyebrow}>Website and page monitoring</p>
+            <h1>Know when a page changes and what changed.</h1>
+            <p className={styles.heroDescription}>Morrow checks the pages you choose on a schedule. It skips the parts that change all the time and keeps a copy of each page, so you can see what changed.</p>
             <div className={styles.heroActions}>
               <Link className={styles.primaryCta} href="/register">Start monitoring</Link>
               <a className={styles.secondaryCta} href="#change-record">See an example change</a>

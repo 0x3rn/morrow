@@ -23,9 +23,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Morrow — Competitor Website Monitoring",
+  title: "Morrow — Website Change Monitoring",
   description:
-    "Monitor competitor pages, review recorded changes and source captures, and keep a reliable history with Morrow.",
+    "Monitor the web pages you care about. Morrow keeps a clear record of each change, with a copy of the page saved.",
   icons: {
     icon: [{ type: "image/png", url: "/logo.png" }],
     apple: [{ type: "image/png", url: "/logo.png" }],

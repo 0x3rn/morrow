@@ -190,7 +190,7 @@ export function parseExternalChannelConfig(
     parsed = JSON.parse(configJson);
   } catch {
     throw new Error(
-      `External channel (${channel}) config_json is not valid JSON.`,
+      `The saved settings for this channel could not be read. Please enter them again.`,
     );
   }
 

@@ -78,7 +78,7 @@ const CATEGORY_LABELS: Record<
   section_removed: {
     label: "Monitored section removed",
     description:
-      "Alerts when a monitored page section is removed or its selector changes",
+      "Alerts when a part of the page you watch is removed or can't be found.",
   },
 };
 
@@ -227,7 +227,7 @@ function RoutingFilterFields({
           htmlFor={`${idPrefix}-min-significance`}
           className="mb-1.5 block text-xs font-medium text-muted-foreground"
         >
-          Minimum significance threshold
+          How big a change must be before you get an alert
         </label>
 
         <select
@@ -287,7 +287,7 @@ function RoutingFilterFields({
           Competitors
         </div>
         <p className="mb-2.5 text-xs text-muted-foreground">
-          Select specific competitors to route, or leave all unchecked to receive alerts across all competitors in this workspace.
+          Pick the sites you want alerts for. Leave all unchecked to cover every site here.
         </p>
 
         {competitors.length === 0 ? (
@@ -348,7 +348,7 @@ function ChannelDestinationFields({
             htmlFor={`${idPrefix}-slack-webhook-url`}
             className="mb-1.5 block text-xs font-medium text-muted-foreground"
           >
-            Slack incoming webhook URL{" "}
+            Slack webhook address{" "}
             {isEditing
               ? "(leave blank to keep existing webhook URL)"
               : "(required for Slack)"}
@@ -519,11 +519,11 @@ export default async function NotificationsPage() {
         <header className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
           <div>
             <h1 className="text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-              Notifications &amp; routing
+              Notifications
             </h1>
 
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-[15px]">
-              Choose which change categories, competitors, significance levels, and digest schedules trigger alerts across email, Slack, Telegram, and custom webhooks.
+              Choose what triggers an alert and where it goes: email, Slack, Telegram, or your own system.
             </p>
           </div>
 
@@ -565,7 +565,7 @@ export default async function NotificationsPage() {
                       htmlFor="new-channel-type"
                       className="mb-1.5 block text-xs font-medium text-muted-foreground"
                     >
-                      Integration type
+                      Where to send alerts
                     </label>
                     <select
                       id="new-channel-type"
@@ -633,7 +633,7 @@ export default async function NotificationsPage() {
                         <span className="block text-xs text-muted-foreground">
                           {entitlements.features
                             .scheduledDigests
-                            ? "Deliver scheduled rollups scoped to this channel’s filters"
+                            ? "Send scheduled summaries that match this channel's filters."
                             : "Requires Personal plan or higher"}
                         </span>
                       </span>
@@ -849,7 +849,7 @@ export default async function NotificationsPage() {
                 Workspace delivery channels
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Route instant change alerts and scheduled digests to Slack channels, Telegram chats, or signed HTTPS webhooks with per-channel filters.
+                Send instant alerts and scheduled summaries to Slack, Telegram, or your own webhook. Each channel has its own filters.
               </p>
             </div>
 
@@ -889,7 +889,7 @@ export default async function NotificationsPage() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-[0.12em] text-primary-text">
-                    Temporary Telegram Link ID (valid for 10 minutes)
+                    Temporary Telegram link ID (valid for 10 minutes)
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-3">
                     <code className="rounded-xl border border-border bg-card px-3.5 py-1.5 font-mono text-lg font-bold tracking-wider text-foreground">
@@ -1291,7 +1291,7 @@ export default async function NotificationsPage() {
                                 Remove channel
                               </div>
                               <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                                This permanently removes the delivery channel and its delivery ledger entries from this workspace.
+                                This permanently removes this channel and its delivery history from this workspace.
                               </p>
 
                               <WorkspaceActionForm
